@@ -5,6 +5,19 @@
   const button = document.getElementById('offlineDownload');
   const status = document.getElementById('offlineStatus');
   const progress = document.getElementById('offlineProgress');
+  const panel = document.getElementById('offlineControls');
+  const summary = panel.querySelector('summary');
+  let closeTimer;
+  function closePanel() {
+    clearTimeout(closeTimer);
+    panel.open = false;
+    summary.focus();
+  }
+  document.getElementById('offlineClose').addEventListener('click', closePanel);
+  panel.addEventListener('toggle', () => { if (!panel.open) clearTimeout(closeTimer); });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && panel.open) closePanel();
+  });
   const base = new URL('./', location.href);
   const cacheName = 'rock-id-offline-' + encodeURIComponent(base.pathname) + '-' + config.version;
   const files = config.files.map(file => ({ ...file, absolute: new URL(file.url, base).href }));
@@ -105,6 +118,7 @@
 
   button.addEventListener('click', async () => {
     if (running || !supported) return;
+    clearTimeout(closeTimer);
     running = true;
     button.disabled = true;
     button.textContent = 'Preparing download…';
@@ -144,6 +158,8 @@
       display('Ready offline — the app and all ' + config.imageCount + ' images are saved. You can now test in airplane mode with Wi-Fi off.', true);
       button.textContent = 'Check offline download';
       controller.postMessage({ type: 'ROCK_CLEAN_OLD_CACHES' });
+      summary.textContent = 'Ready offline ✓';
+      if (panel.open) closeTimer = setTimeout(closePanel, 4000);
     } catch (error) {
       const reason = error.name === 'QuotaExceededError' ? 'Not enough device storage.' : error.message;
       display('Download incomplete. ' + reason + ' Saved files are kept; reconnect and tap Resume.');

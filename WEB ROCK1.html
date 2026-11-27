@@ -93,6 +93,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 #offlineControls{position:relative;text-align:center;font-size:12px}
 #offlineControls summary{cursor:pointer;color:#c6e5ff;text-decoration:underline;min-height:24px;display:flex;align-items:center}
 #offlinePanel{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 40px));box-sizing:border-box;padding:14px;background:#102b50;border:1px solid #95c6e7;border-radius:10px;box-shadow:0 5px 20px #0008;z-index:11}
+#appNav #offlineClose{display:block;margin:0 0 10px auto;min-height:36px;padding:4px 10px;font-size:13px}
 #offlineStatus{display:block;margin:5px 0 0;font:12px/1.35 system-ui,sans-serif;color:#d8e9ff}
 #offlineStatus[data-ready="true"]{color:#abf2ca}
 #offlineProgress{display:block;width:min(100%,440px);height:7px;margin:7px auto 0;accent-color:#8ce3bb}
@@ -112,6 +113,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
     <details id="offlineControls">
       <summary>Offline use</summary>
       <div id="offlinePanel">
+      <button id="offlineClose" type="button" aria-label="Close offline download panel">Close ×</button>
       <button id="offlineDownload" type="button">Download for offline use</button>
       <progress id="offlineProgress" value="0" max="1" aria-label="Offline download progress"></progress>
       <span id="offlineStatus" role="status" aria-live="polite">Checking offline download…</span>

@@ -88,7 +88,11 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="rock-icon.png">
 <style id="offline-ui">
-#offlineControls{max-width:720px;margin:9px auto 0;text-align:center}
+#navMeta{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:7px}
+#navMeta #pageName{margin:0}
+#offlineControls{position:relative;text-align:center;font-size:12px}
+#offlineControls summary{cursor:pointer;color:#c6e5ff;text-decoration:underline;min-height:24px;display:flex;align-items:center}
+#offlinePanel{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 40px));box-sizing:border-box;padding:14px;background:#102b50;border:1px solid #95c6e7;border-radius:10px;box-shadow:0 5px 20px #0008;z-index:11}
 #offlineStatus{display:block;margin:5px 0 0;font:12px/1.35 system-ui,sans-serif;color:#d8e9ff}
 #offlineStatus[data-ready="true"]{color:#abf2ca}
 #offlineProgress{display:block;width:min(100%,440px);height:7px;margin:7px auto 0;accent-color:#8ce3bb}
@@ -104,12 +108,15 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
   </div>
   <nav id="appNav" aria-label="Rock key navigation">
     <div id="navControls"><button id="navBack" type="button">← Back</button><button id="navHome" type="button">Home</button><button id="navIndex" type="button">Rock Index</button></div>
-    <span id="pageName" role="status" aria-live="polite">Rock Image ID Key</span>
-    <div id="offlineControls">
+    <div id="navMeta"><span id="pageName" role="status" aria-live="polite">Rock Image ID Key</span>
+    <details id="offlineControls">
+      <summary>Offline use</summary>
+      <div id="offlinePanel">
       <button id="offlineDownload" type="button">Download for offline use</button>
       <progress id="offlineProgress" value="0" max="1" aria-label="Offline download progress"></progress>
       <span id="offlineStatus" role="status" aria-live="polite">Checking offline download…</span>
-    </div>
+      </div>
+    </details></div>
   </nav>
   <iframe id="pageFrame" title="Rock Image ID Key" allow="fullscreen"></iframe>
   <noscript>This application requires JavaScript.</noscript>
@@ -136,7 +143,7 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  function render(page,mode='replace'){
   intro.hidden=true;currentPage=page;
   const title=labels[page]||'Rock Image ID Key';
-  status.textContent=title+' · Navigation test';document.title=title+' | Rock Image ID Key';
+  status.textContent=title;document.title=title+' | Rock Image ID Key';
   const base=document.createElement('base');base.href=new URL('.',location.href).href;
   // Replace the old frame so its srcdoc changes do not build child-frame history.
   const next=frame.cloneNode(false);next.title=title;

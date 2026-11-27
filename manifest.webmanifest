@@ -1,0 +1,1 @@
+{"name": "Mini Rock ID Offline Test", "short_name": "Rock Test", "start_url": "./rocktest.html", "scope": "./", "display": "standalone", "background_color": "#0c1727", "theme_color": "#132d50"}

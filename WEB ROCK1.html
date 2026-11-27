@@ -89,11 +89,11 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="rock-icon.png">
 <style id="offline-ui">
-#navMeta{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:7px}
+#navMeta{position:relative;display:flex;align-items:center;justify-content:center;gap:14px;margin-top:7px}
 #navMeta #pageName{margin:0}
-#offlineControls{position:relative;text-align:center;font-size:12px}
+#offlineControls{position:static;text-align:center;font-size:12px}
 #offlineControls summary{cursor:pointer;color:#c6e5ff;text-decoration:underline;min-height:24px;display:flex;align-items:center}
-#offlinePanel{position:absolute;right:0;top:calc(100% + 8px);width:min(320px,calc(100vw - 40px));box-sizing:border-box;padding:14px;background:#102b50;border:1px solid #95c6e7;border-radius:10px;box-shadow:0 5px 20px #0008;z-index:11}
+#offlinePanel{position:absolute;left:50%;transform:translateX(-50%);top:calc(100% + 8px);width:min(320px,calc(100vw - 40px));box-sizing:border-box;padding:14px;background:#102b50;border:1px solid #95c6e7;border-radius:10px;box-shadow:0 5px 20px #0008;z-index:11}
 #appNav #offlineClose{display:block;margin:0 0 10px auto;min-height:36px;padding:4px 10px;font-size:13px}
 #offlineStatus{display:block;margin:5px 0 0;font:12px/1.35 system-ui,sans-serif;color:#d8e9ff}
 #offlineStatus[data-ready="true"]{color:#abf2ca}

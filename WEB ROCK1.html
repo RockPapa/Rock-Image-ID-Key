@@ -204,7 +204,8 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
 <script src="offline-assets.js"></script>
 <script src="offline.js"></script>
 <style>
-#introSetup{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:11;padding:12px 18px;border:2px solid #95c6e7;border-radius:10px;background:#fff;color:#153b66;font:600 15px system-ui;cursor:pointer}
+#introSetup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:11;width:min(340px,calc(100vw - 36px));padding:18px 20px;border:3px solid #bd1723;border-radius:12px;background:#fff;color:#bd1723;font:800 clamp(20px,5vw,28px)/1.25 system-ui;cursor:pointer;box-shadow:0 4px 18px #0008}
+#introSetup[hidden]{display:none}
 #introScreen[hidden] ~ #introSetup{display:none}
 #appNav #setupOpen{padding:2px 5px;min-height:26px;font-size:12px;background:transparent;color:#c6e5ff;border:0;text-decoration:underline}
 #setupDialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(600px,calc(100% - 20px));max-height:calc(100dvh - 20px);padding:22px;border:1px solid #95c6e7;border-radius:16px;background:#f7faff;color:#102b50;font:16px/1.5 system-ui;overflow:auto;z-index:30}
@@ -226,7 +227,9 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  let step=0,ack=false,promptEvent=null;
  try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&['chrome-ios','safari-ios','chrome-mac','chrome-win','safari-mac'].includes(saved.choice)){choice=saved.choice;step=Math.min(4,Math.max(0,Number(saved.step)||0));ack=!!saved.ack;}}catch{}
  addEventListener('beforeinstallprompt',event=>{event.preventDefault();promptEvent=event;if(dialog.open&&step===1)render();});
- function save(){try{localStorage.setItem(key,JSON.stringify({choice,step,ack}));}catch{}}
+ function hideSetupPrompt(){document.getElementById('introSetup').hidden=ack||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;}
+ hideSetupPrompt();
+ function save(){hideSetupPrompt();try{localStorage.setItem(key,JSON.stringify({choice,step,ack}));}catch{}}
  function go(n){step=n;save();render();}
  function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;actions.append(b);return b;}
  function render(){

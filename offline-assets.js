@@ -1,5 +1,5 @@
 self.ROCK_OFFLINE = {
-  "version": "eebf249e49b080c5",
+  "version": "053977f7fa57d109",
   "imageCount": 297,
   "files": [
     {
@@ -24,11 +24,11 @@ self.ROCK_OFFLINE = {
     },
     {
       "url": "audio/create-home-screen-icon.m4a",
-      "bytes": 740652
+      "bytes": 736935
     },
     {
       "url": "audio/download-for-offline-use.m4a",
-      "bytes": 785041
+      "bytes": 782452
     },
     {
       "url": "fourthwall/amphibolite.webp",

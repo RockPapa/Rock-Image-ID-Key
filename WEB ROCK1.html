@@ -116,6 +116,14 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 #introStart{display:block;width:100%;height:auto;min-height:36px;padding:7px 8px;margin:0;background:#fff;color:#153b66;border:2px solid #fff;border-radius:9px;font:700 clamp(12px,min(3.5vw,2.8vh),19px)/1.15 Arial,sans-serif;cursor:pointer}
 #introStart:focus-visible{outline:3px solid #ffdc55;outline-offset:2px}
 @supports(height:100dvh){#introScreen{height:100dvh}}
+</style><style id="compact-mobile-navigation">
+#appNav{padding:5px 8px}
+#navControls{gap:6px;flex-wrap:nowrap}
+#appNav #navControls button{min-height:36px;padding:5px 11px;font-size:13px;border-radius:6px}
+#navMeta{margin-top:3px;gap:8px;flex-wrap:wrap}
+#navMeta #pageName{font-size:11px}
+#offlineControls summary{font-size:13px;min-height:30px;font-weight:700}
+@media(max-width:380px){#appNav{padding:4px 6px}#appNav #navControls button{padding:5px 9px;font-size:12px}}
 </style></head>
 <body>
   <section id="introScreen" aria-labelledby="installTitle">
@@ -126,15 +134,15 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
       <div class="installStep"><p>TAP <strong>ADD TO HOME SCREEN.</strong></p><span class="controlExample">⊞ &nbsp; Add to Home Screen</span></div>
       <div class="installStep"><p>TURN <strong>OPEN AS WEB APP OFF.</strong></p><span class="controlExample toggleExample">Open as Web App <span class="offSwitch"><i></i></span><b>OFF</b></span></div>
       <div class="installStep"><p>TAP <strong>ADD.</strong></p><span class="controlExample addExample">Add to Home… <b>Add</b></span></div>
-      <p class="installFinish">NOW CLOSE THIS BROWSER WINDOW. GO TO YOUR HOME SCREEN AND OPEN YOUR NEW <strong>ROCK ID</strong> ICON. THEN TAP SKIP, TAP OFFLINE USE, AND DOWNLOAD FOR OFFLINE USE.</p>
+      <p class="installFinish">NOW CLOSE THIS BROWSER WINDOW. GO TO YOUR HOME SCREEN AND OPEN YOUR NEW <strong>ROCK ID</strong> ICON. THEN TAP SKIP, TAP “FINISH INSTALLATION,” AND DOWNLOAD FOR OFFLINE USE.</p>
       <button id="introStart" type="button">SKIP IF ALREADY INSTALLED</button>
     </main>
   </section>
   <nav id="appNav" aria-label="Rock key navigation">
-    <div id="navControls"><button id="navBack" type="button">← Back</button><button id="navHome" type="button">Home</button><button id="navIndex" type="button">Rock Index</button><button id="navInstall" type="button">Instructions</button></div>
+    <div id="navControls"><button id="navBack" type="button">← Back</button><button id="navHome" type="button">Home</button><button id="navIndex" type="button">Rock Index</button></div>
     <div id="navMeta"><span id="pageName" role="status" aria-live="polite">Rock Image ID Key</span>
     <details id="offlineControls">
-      <summary>Offline use</summary>
+      <summary>Tap here to finish installation</summary>
       <div id="offlinePanel">
       <button id="offlineClose" type="button" aria-label="Close offline download panel">Close ×</button>
       <button id="offlineDownload" type="button">Download for offline use</button>
@@ -203,7 +211,6 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  document.getElementById('navHome').onclick=()=>route(START_PAGE);
  document.getElementById('navIndex').onclick=()=>route('RockIndex.html');
  document.getElementById('introStart').onclick=()=>route(START_PAGE,'replace');
- document.getElementById('navInstall').onclick=()=>{intro.hidden=false;};
  addEventListener('popstate',event=>{
   const page=valid(fromHash())?fromHash():START_PAGE;
   trail=savedTrail(event.state,page);render(page,'none');

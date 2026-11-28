@@ -108,6 +108,7 @@
           await workerVersion(navigator.serviceWorker.controller) === config.version) {
         display('Ready offline — the app and all ' + config.imageCount + ' images are saved on this device.', true);
         button.textContent = 'Check offline download';
+        summary.textContent = 'Ready offline ✓';
       } else {
         const remaining = saved.length ? ' ' + saved.length + '/' + files.length + ' files already saved.' : '';
         display('Full offline download: about ' + mb(totalBytes) + ' MB. Use Wi-Fi and keep the app open.' + remaining);

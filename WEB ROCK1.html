@@ -107,6 +107,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 #installGuide{width:100%;max-width:570px;height:100%;max-height:100%;margin:auto;display:grid;grid-template-rows:auto repeat(5,minmax(0,1fr)) auto auto;gap:clamp(3px,1vh,10px);box-sizing:border-box}
 #installGuide h1{margin:0;text-decoration:underline;font-size:clamp(16px,min(4.7vw,3.8vh),29px);line-height:1.1;font-weight:800}
 .installStep{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0}.installStep.withIcon{flex-direction:row;justify-content:space-between;gap:8px;padding:0 5%}
+.installStep:first-of-type p{font-size:clamp(11px,min(3.3vw,2.6vh),20px)}
 .installStep p{margin:0;font-size:clamp(12px,min(3.8vw,3vh),23px);line-height:1.16;font-weight:700}.installStep small{font-size:.7em;font-weight:500}
 .controlExample{display:flex;align-items:center;gap:10px;background:#303034;color:white;border-radius:12px;padding:6px 12px;font-size:clamp(12px,min(3.4vw,2.7vh),21px);line-height:1.1;box-shadow:0 3px 5px #0003}
 .firstStepIcons{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}.dotsIcon{display:block;background:#242428;border-radius:20px;padding:5px 9px;font:bold 18px/1 Arial;color:white}
@@ -130,7 +131,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
   <section id="introScreen" aria-labelledby="installTitle">
     <main id="installGuide">
       <h1 id="installTitle">FOLLOW THESE INSTRUCTIONS:</h1>
-      <div class="installStep withIcon"><p>TAP THE THREE DOTS (…) AT THE LOWER RIGHT,<br>THEN TAP THE SHARE BUTTON.</p><span class="firstStepIcons"><span class="dotsIcon" aria-label="Three dots icon">•••</span><span class="shareIcon" aria-label="Share icon"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div>
+      <div class="installStep withIcon"><p><strong>SAFARI:</strong> TAP (…) AT THE LOWER RIGHT, THEN SHARE.<br><strong>CHROME:</strong> TAP SHARE AT THE UPPER RIGHT BESIDE THE ADDRESS.</p><span class="firstStepIcons"><span class="dotsIcon" aria-label="Three dots icon">•••</span><span class="shareIcon" aria-label="Share icon"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div>
       <div class="installStep withIcon"><p>TAP <strong>VIEW MORE</strong>,<br>THEN SCROLL DOWN.</p><span class="moreIcon">⌄<small>View More</small></span></div>
       <div class="installStep"><p>TAP <strong>ADD TO HOME SCREEN.</strong></p><span class="controlExample">⊞ &nbsp; Add to Home Screen</span></div>
       <div class="installStep"><p>TURN <strong>OPEN AS WEB APP OFF.</strong></p><span class="controlExample toggleExample">Open as Web App <span class="offSwitch"><i></i></span><b>OFF</b></span></div>

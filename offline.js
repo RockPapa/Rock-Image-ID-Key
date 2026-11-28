@@ -8,6 +8,7 @@
   const panel = document.getElementById('offlineControls');
   const summary = panel.querySelector('summary');
   let closeTimer;
+  document.getElementById('downloadAudio')?.addEventListener('play', () => clearTimeout(closeTimer));
   function closePanel() {
     clearTimeout(closeTimer);
     panel.open = false;
@@ -161,7 +162,10 @@
       button.textContent = 'Check offline download';
       controller.postMessage({ type: 'ROCK_CLEAN_OLD_CACHES' });
       summary.textContent = 'Ready offline ✓';
-      if (panel.open) closeTimer = setTimeout(closePanel, 4000);
+      if (panel.open) closeTimer = setTimeout(() => {
+        const guide = document.getElementById('downloadAudio');
+        if (!guide || guide.paused) closePanel();
+      }, 4000);
     } catch (error) {
       const reason = error.name === 'QuotaExceededError' ? 'Not enough device storage.' : error.message;
       display('Download incomplete. ' + reason + ' Saved files are kept; reconnect and tap Resume.');

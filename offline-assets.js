@@ -1,14 +1,14 @@
 self.ROCK_OFFLINE = {
-  "version": "0d3aaf1ba4242a1c",
+  "version": "d983706e525a3c0a",
   "imageCount": 297,
   "files": [
     {
       "url": "WEB ROCK1.html",
-      "bytes": 807766
+      "bytes": 810949
     },
     {
       "url": "offline.js",
-      "bytes": 8615
+      "bytes": 8836
     },
     {
       "url": "offline-assets.js",
@@ -21,6 +21,14 @@ self.ROCK_OFFLINE = {
     {
       "url": "rock-icon.png",
       "bytes": 48232
+    },
+    {
+      "url": "audio/create-home-screen-icon.m4a",
+      "bytes": 739906
+    },
+    {
+      "url": "audio/download-for-offline-use.m4a",
+      "bytes": 783002
     },
     {
       "url": "fourthwall/amphibolite.webp",

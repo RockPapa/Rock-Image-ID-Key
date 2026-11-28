@@ -42,6 +42,21 @@ self.addEventListener('message', event => {
   }
 });
 
+// iPhone audio players request byte ranges, including while seeking offline.
+async function audioRange(response, request) {
+  const range=request.headers.get('Range');
+  if (!range || !new URL(request.url).pathname.endsWith('.m4a')) return response;
+  const match=/^bytes=(\d*)-(\d*)$/.exec(range);
+  if (!match || (!match[1] && !match[2])) return response;
+  const bytes=await response.arrayBuffer(), size=bytes.byteLength;
+  const start=match[1] ? Number(match[1]) : Math.max(0,size-Number(match[2]));
+  const end=match[1] && match[2] ? Math.min(Number(match[2]),size-1) : size-1;
+  if (start>=size || start>end) return new Response(null,{status:416,headers:{'Content-Range':'bytes */'+size}});
+  const headers=new Headers(response.headers);
+  headers.set('Content-Type','audio/mp4');headers.set('Accept-Ranges','bytes');
+  headers.set('Content-Range',`bytes ${start}-${end}/${size}`);headers.set('Content-Length',String(end-start+1));
+  return new Response(bytes.slice(start,end+1),{status:206,headers});
+}
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
@@ -52,14 +67,14 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const cached = await cache.match(url.href);
-    if (cached) return cached;
+    if (cached) return audioRange(cached,event.request);
     try { return await fetch(event.request); }
     catch (error) {
       // A partial update may still use a file retained by the previous version.
       const older = (await caches.keys()).filter(key => key.startsWith(PREFIX) && key !== CACHE);
       for (const key of older) {
         const fallback = await (await caches.open(key)).match(url.href);
-        if (fallback) return fallback;
+        if (fallback) return audioRange(fallback,event.request);
       }
       throw error;
     }

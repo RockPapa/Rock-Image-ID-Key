@@ -126,11 +126,19 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 #navMeta #pageName{font-size:11px}
 #offlineControls summary{font-size:13px;min-height:30px;font-weight:700}
 @media(max-width:380px){#appNav{padding:4px 6px}#appNav #navControls button{padding:3px 8px;font-size:12px}}
+</style><style id="installation-audio-styles">
+.installAudioHeader{display:grid;gap:3px}
+.installAudioHeader .audioTitle{font:700 12px/1.1 Arial,sans-serif}
+.installAudioHeader audio,.downloadAudioGuide audio{display:none}
+.audioButtons{display:flex;gap:6px}.audioButtons button,#appNav .audioButtons button{flex:1;min-height:32px;border:1px solid #9bc6e9;border-radius:7px;background:white;color:#102b50;font:700 13px/1.1 Arial,sans-serif;padding:5px 7px;cursor:pointer}.audioError{font:12px/1.2 Arial,sans-serif}
+.firstStepIcons{gap:2px}.firstStepIcons .dotsIcon{font-size:14px;padding:3px 7px}.firstStepIcons .shareIcon{width:32px;height:32px}.firstStepIcons svg{height:28px;width:26px}
+.downloadAudioGuide{clear:both;margin:7px 0 10px}.downloadAudioGuide .audioTitle{display:block;font:700 13px/1.3 Arial,sans-serif;margin-bottom:4px;color:white}
+#offlinePanel{max-height:calc(var(--app-height,100dvh) - var(--nav-height,70px) - 20px);overflow-y:auto}
 </style></head>
 <body>
   <section id="introScreen" aria-labelledby="installTitle">
     <main id="installGuide">
-      <h1 id="installTitle">FOLLOW THESE INSTRUCTIONS:</h1>
+      <header class="installAudioHeader"><h1 id="installTitle">FOLLOW THESE INSTRUCTIONS:</h1><span class="audioTitle">Listen: create your Home Screen icon</span><div class="audioButtons"><button type="button" data-audio="installAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="installAudio">↺ Start over</button></div><span class="audioError" id="installAudioError" role="status" hidden></span><audio id="installAudio" preload="none" aria-label="Listen: create your Home Screen icon"><source src="audio/create-home-screen-icon.m4a" type="audio/mp4"></audio></header>
       <div class="installStep withIcon"><p><strong>SAFARI:</strong> TAP (…) AT THE LOWER RIGHT, THEN SHARE.<br><strong>CHROME:</strong> TAP SHARE AT THE UPPER RIGHT BESIDE THE ADDRESS.</p><span class="firstStepIcons"><span class="dotsIcon" aria-label="Three dots icon">•••</span><span class="shareIcon" aria-label="Share icon"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div>
       <div class="installStep withIcon"><p>TAP <strong>VIEW MORE</strong>,<br>THEN SCROLL DOWN.</p><span class="moreIcon">⌄<small>View More</small></span></div>
       <div class="installStep"><p>TAP <strong>ADD TO HOME SCREEN.</strong></p><span class="controlExample">⊞ &nbsp; Add to Home Screen</span></div>
@@ -147,6 +155,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
       <summary>Tap here to finish installation</summary>
       <div id="offlinePanel">
       <button id="offlineClose" type="button" aria-label="Close offline download panel">Close ×</button>
+      <div class="downloadAudioGuide"><span class="audioTitle">Listen: download for offline use</span><div class="audioButtons"><button type="button" data-audio="downloadAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="downloadAudio">↺ Start over</button></div><span class="audioError" id="downloadAudioError" role="status" hidden></span><audio id="downloadAudio" preload="none" aria-label="Listen: download for offline use"><source src="audio/download-for-offline-use.m4a" type="audio/mp4"></audio></div>
       <button id="offlineDownload" type="button">Download for offline use</button>
       <progress id="offlineProgress" value="0" max="1" aria-label="Offline download progress"></progress>
       <button id="installationHelp" type="button">View installation instructions</button>
@@ -240,6 +249,27 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  }
 })();
   </script>
+<script>
+(() => {
+ const guides=Array.from(document.querySelectorAll('#installAudio,#downloadAudio'));
+ guides.forEach(guide=>{
+   const button=document.querySelector('[data-audio="'+guide.id+'"]');
+   const error=document.getElementById(guide.id+'Error');
+   function update(){button.textContent=guide.paused?'▶ Listen':'Ⅱ Pause';button.setAttribute('aria-pressed',String(!guide.paused));}
+   async function play(){
+     error.hidden=true;
+     try{await guide.play();}catch(e){error.textContent='Audio could not play. Check your connection and tap Listen again.';error.hidden=false;}
+     update();
+   }
+   button.addEventListener('click',()=>guide.paused?play():guide.pause());
+   document.querySelector('[data-restart="'+guide.id+'"]').addEventListener('click',()=>{guide.currentTime=0;play();});
+   guide.addEventListener('play',()=>{guides.forEach(other=>{if(other!==guide)other.pause();});update();});
+   guide.addEventListener('pause',update);guide.addEventListener('ended',update);
+   update();
+ });
+ document.getElementById('introStart').addEventListener('click',()=>document.getElementById('installAudio').pause());
+})();
+</script>
 <script src="offline-assets.js"></script>
 <script src="offline.js"></script>
 

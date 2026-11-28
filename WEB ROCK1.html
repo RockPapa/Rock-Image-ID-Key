@@ -148,6 +148,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
       <button id="offlineClose" type="button" aria-label="Close offline download panel">Close ×</button>
       <button id="offlineDownload" type="button">Download for offline use</button>
       <progress id="offlineProgress" value="0" max="1" aria-label="Offline download progress"></progress>
+      <button id="installationHelp" type="button">View installation instructions</button>
       <span id="offlineStatus" role="status" aria-live="polite">Checking offline download…</span>
       </div>
     </details></div>
@@ -212,6 +213,8 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  document.getElementById('navHome').onclick=()=>route(START_PAGE);
  document.getElementById('navIndex').onclick=()=>route('RockIndex.html');
  document.getElementById('introStart').onclick=()=>route(START_PAGE,'replace');
+ addEventListener('rock-offline-ready',()=>{if(currentPage===null)route(START_PAGE,'replace');});
+ document.getElementById('installationHelp').onclick=()=>{document.getElementById('offlineControls').open=false;intro.hidden=false;};
  addEventListener('popstate',event=>{
   const page=valid(fromHash())?fromHash():START_PAGE;
   trail=savedTrail(event.state,page);render(page,'none');

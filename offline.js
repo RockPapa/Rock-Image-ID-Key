@@ -30,6 +30,7 @@
   function display(message, ready = false) {
     status.textContent = message;
     status.dataset.ready = String(ready);
+    if (ready) window.dispatchEvent(new Event('rock-offline-ready'));
   }
 
   async function savedFiles(cache) {

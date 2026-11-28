@@ -209,10 +209,12 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
 #introStart:disabled{cursor:default;opacity:1}
 #introScreen[hidden] ~ #introSetup{display:none}
 #appNav #setupOpen{padding:2px 5px;min-height:26px;font-size:12px;background:transparent;color:#c6e5ff;border:0;text-decoration:underline}
+#setupStrip{position:fixed;left:10px;right:10px;top:10px;z-index:25;box-sizing:border-box;max-width:650px;margin:auto;padding:12px;border:2px solid #95c6e7;border-radius:12px;background:#fff;color:#102b50;font:14px/1.4 system-ui;box-shadow:0 4px 18px #0007;max-height:45dvh;overflow:auto}#setupStrip[hidden]{display:none}#setupStrip button{padding:9px;min-height:40px;border:1px solid #759abb;border-radius:8px;background:#102b50;color:white;font:600 13px system-ui;cursor:pointer}#setupExpand{float:right;margin-left:8px}#setupStrip strong{display:block;padding:7px 0}#setupStripText{margin:8px 0}#setupStrip .setup-red{color:#b51620;font-weight:800}body:has(#setupStrip:not([hidden])) #introSetup{display:none}
 #setupDialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(600px,calc(100% - 20px));max-height:calc(100dvh - 20px);padding:22px;border:1px solid #95c6e7;border-radius:16px;background:#f7faff;color:#102b50;font:16px/1.5 system-ui;overflow:auto;z-index:30}
 #setupDialog::backdrop{background:#000b}#setupDialog h2{margin:8px 0 16px;font-size:25px}#setupDialog button,#setupDialog select{font:inherit;border:1px solid #759abb;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}#setupDialog button{background:#102b50;color:white}#setupDialog button:disabled{opacity:.45;cursor:default}#setupDialog select{width:100%;background:white;color:#102b50}#setupDialog .setup-close{float:right;background:white;color:#102b50}#setupDialog .setup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}#setupDialog .setup-note{background:#e6f0fa;padding:12px;border-radius:8px}#setupDialog .setup-red{color:#b51620;font-weight:700}#setupDialog .setup-picture{border:1px solid #abc0d4;border-radius:12px;background:white;padding:14px;margin:14px 0}#setupDialog .setup-picture small{display:block;color:#52677d;margin-bottom:12px}#setupDialog .setup-path{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#setupDialog .circled{border:3px solid #d92535;border-radius:50%;padding:8px 12px;display:inline-block}#setupDialog li{margin:10px 0}#setupDialog progress{width:100%;height:15px}#setupDialog a{color:#086aa7}#setupDialog button:focus-visible{outline:3px solid #d99b12;outline-offset:3px}
 </style>
 <button id="introSetup" type="button">Set up for offline use</button>
+<aside id="setupStrip" hidden aria-label="Icon setup instructions"><button id="setupExpand" type="button">Expand instructions</button><strong>Create your Rock ID icon</strong><div id="setupStripText"></div><button id="setupContinue" type="button">Continue setup - I’ve opened my icon</button></aside>
 <dialog id="setupDialog" aria-labelledby="setupTitle">
 <button class="setup-close" id="setupClose" type="button">Close ×</button>
 <p id="setupCount"></p><h2 id="setupTitle" tabindex="-1"></h2><div id="setupBody"></div><div class="setup-actions" id="setupActions"></div>
@@ -237,7 +239,15 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  }
  hideSetupPrompt();
  function save(){hideSetupPrompt();try{localStorage.setItem(key,JSON.stringify({choice,step,ack}));}catch{}}
- function go(n){step=n;save();render();}
+ function showStrip(){
+  const phone=choice.endsWith('ios');
+  document.getElementById('setupStripText').innerHTML=phone?'Tap <b>… → Share → View More</b>, then <b>scroll down → Add to Home Screen</b>.<br><span class="setup-red">Turn Open as Web App OFF</span>, then tap <b>Add</b>.':choice==='safari-mac'?'<b>Safari: File → Add to Dock → Add.</b> Then open the new Dock icon.':'<b>Chrome: … → Cast, save, and share → Install page as app.</b> Or use the Install icon in the address bar. Then open the new icon.';
+  document.getElementById('setupStrip').hidden=false;
+  if(dialog.open)dialog.close();
+ }
+ function go(n){step=n;save();if(n===1){showStrip();return;}document.getElementById('setupStrip').hidden=true;if(!dialog.open)dialog.showModal();render();}
+ document.getElementById('setupExpand').onclick=()=>{document.getElementById('setupStrip').hidden=true;dialog.showModal();render();};
+ document.getElementById('setupContinue').onclick=()=>{ack=true;go(3);};
  function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;actions.append(b);return b;}
  function render(){
   const phone=choice.endsWith('ios');actions.replaceChildren();document.getElementById('setupCount').textContent='Step '+(step+1)+' of 5';
@@ -252,13 +262,15 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
   if(step===2){body.innerHTML='<p class="setup-note"><b>Stay connected to Wi-Fi.</b> Return to your '+(phone?'Home Screen':'desktop or Dock')+' and open the new <b>Rock ID</b> icon.</p><p>In that window, open <b>Setup</b> (or <b>Set up for offline use</b> on the welcome screen) to return here.</p><p>Then press the button below. We cannot reliably detect whether a browser shortcut opened this page.</p>';button('I’ve opened my icon',()=>{ack=true;go(3);});}
   if(step===3){body.innerHTML='<p>Save all '+window.ROCK_OFFLINE.imageCount+' images on this device. Use Wi-Fi and keep this window open until it says <b>Ready offline</b>.</p><button id="setupDownload" type="button"></button><p id="setupStatus" role="status" aria-live="polite"></p><progress id="setupProgress" aria-label="Download progress"></progress><p>You can close this guide and resume later. An icon alone does not save the images.</p>';document.getElementById('setupDownload').onclick=()=>download.click();sync();}
   if(step===4){body.innerHTML='<p>'+(phone?'Turn on <b>Airplane Mode</b> and also turn <b>Wi-Fi off</b>.':'Turn <b>Wi-Fi off</b> and disconnect any wired internet connection.')+'</p><ol><li>Close the rock key and reopen the same <b>Rock ID</b> icon.</li><li>Open several rock pages and check their images.</li><li>Restore your connection afterward.</li></ol><p class="setup-note">The download check confirms saved files. Your offline test confirms this icon can open them. Wikipedia and Rockd links still require internet.</p>';button('Done - close setup',()=>dialog.close());}
+  if(step===1)button('Show browser - keep instructions handy',showStrip);
   if(step>0)button('Back',()=>go(step-1));
   if(step<4&&step!==2){const next=button(step===3?'Continue to offline test':'Next',()=>go(step+1));next.id='setupNext';if(step===3)next.disabled=source.dataset.ready!=='true';}
   document.getElementById('setupTitle').focus();
  }
  function sync(){if(!dialog.open||step!==3)return;const b=document.getElementById('setupDownload');if(!b)return;b.textContent=download.textContent;b.disabled=download.disabled;document.getElementById('setupStatus').textContent=source.textContent;const p=document.getElementById('setupProgress');p.max=progress.max;p.value=progress.value;const next=document.getElementById('setupNext');if(next)next.disabled=source.dataset.ready!=='true';}
  new MutationObserver(sync).observe(document.getElementById('offlinePanel'),{subtree:true,childList:true,characterData:true,attributes:true});
- function open(){if(!dialog.open){dialog.showModal();render();}}
+ function open(){if(!dialog.open){if(step===1){showStrip();return;}document.getElementById('setupStrip').hidden=true;dialog.showModal();render();}}
+ if(step===1&&!ack)showStrip();
  document.getElementById('setupOpen').onclick=open;document.getElementById('introSetup').onclick=open;document.getElementById('setupClose').onclick=()=>dialog.close();
 })();
 </script>

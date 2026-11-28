@@ -67,7 +67,7 @@ html, body {
 <style>
 :root { --nav-height:112px; }
 #appNav { position:fixed; inset:0 0 auto; z-index:9; box-sizing:border-box; padding:10px 12px; background:#102b50; color:white; font:15px system-ui,sans-serif; border-bottom:2px solid #65ceee; }
-#navControls { display:flex; justify-content:center; gap:8px; }
+#navControls { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; }
 #appNav button { min-height:44px; padding:8px 16px; border:1px solid #95c6e7; border-radius:8px; background:#fff; color:#153b66; font:600 15px system-ui,sans-serif; cursor:pointer; touch-action:manipulation; }
 #appNav button:hover { background:#def4ff; }
 #appNav button:disabled { opacity:.45; cursor:default; }
@@ -101,16 +101,38 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 #appNav #offlineDownload{min-height:36px;padding:5px 13px;background:#c6e5ff;font-size:13px}
 @media(max-width:380px){#appNav{padding:7px 8px}#appNav button{padding:7px 10px}#offlineStatus{font-size:11px}}
 </style>
-</head>
+<style id="installation-first-page">
+#introScreen{display:block;overflow:hidden;background:#4975eb;color:white;box-sizing:border-box;padding:clamp(8px,2vh,18px) 14px;font-family:Arial,Helvetica,sans-serif}
+#introScreen[hidden]{display:none}
+#installGuide{width:100%;max-width:570px;height:100%;max-height:100%;margin:auto;display:grid;grid-template-rows:auto repeat(5,minmax(0,1fr)) auto auto;gap:clamp(3px,1vh,10px);box-sizing:border-box}
+#installGuide h1{margin:0;text-decoration:underline;font-size:clamp(16px,min(4.7vw,3.8vh),29px);line-height:1.1;font-weight:800}
+.installStep{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0}.installStep.withIcon{flex-direction:row;justify-content:space-between;gap:8px;padding:0 5%}
+.installStep p{margin:0;font-size:clamp(12px,min(3.8vw,3vh),23px);line-height:1.16;font-weight:700}.installStep small{font-size:.7em;font-weight:500}
+.controlExample{display:flex;align-items:center;gap:10px;background:#303034;color:white;border-radius:12px;padding:6px 12px;font-size:clamp(12px,min(3.4vw,2.7vh),21px);line-height:1.1;box-shadow:0 3px 5px #0003}
+.shareIcon{display:flex;align-items:center;justify-content:center;flex:none;width:clamp(34px,8vh,58px);height:clamp(34px,8vh,58px);background:#242428;border-radius:10px;font-size:clamp(30px,6vh,46px);font-weight:700}
+.moreIcon{flex:none;text-align:center;background:#202024;border-radius:12px;padding:0 8px 5px;font-size:clamp(25px,5vh,38px);line-height:.85}.moreIcon small{display:block;font-size:11px;line-height:1.3;margin-top:4px}
+.offSwitch{width:38px;height:23px;border-radius:20px;background:#75757b;display:inline-flex;align-items:center;padding:2px}.offSwitch i{width:19px;height:19px;border-radius:50%;background:white}.toggleExample b{font-size:.8em;color:#fff1a8}.addExample b{background:#3399ff;border-radius:18px;padding:6px 15px;margin-left:12px}
+.installFinish{margin:0;font-size:clamp(12px,min(3.6vw,2.8vh),21px);line-height:1.18;font-weight:750}
+#introStart{display:block;width:100%;height:auto;min-height:36px;padding:7px 8px;margin:0;background:#fff;color:#153b66;border:2px solid #fff;border-radius:9px;font:700 clamp(12px,min(3.5vw,2.8vh),19px)/1.15 Arial,sans-serif;cursor:pointer}
+#introStart:focus-visible{outline:3px solid #ffdc55;outline-offset:2px}
+@supports(height:100dvh){#introScreen{height:100dvh}}
+</style></head>
 <body>
-  <div id="introScreen">
-    <button id="introStart" type="button" aria-label="Let's go to the Rock Image ID Key">
-      <img src="fourthwall/intro-image.webp" alt="Welcome to the Rock Image ID Key. Tap Let's Go to begin.">
-    </button>
-  </div>
+  <section id="introScreen" aria-labelledby="installTitle">
+    <main id="installGuide">
+      <h1 id="installTitle">FOLLOW THESE INSTRUCTIONS:</h1>
+      <div class="installStep withIcon"><p>TAP THE SHARE BUTTON.<br><small>If needed, tap the three dots (…) first.</small></p><span class="shareIcon" aria-label="Share icon"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <div class="installStep withIcon"><p>TAP <strong>VIEW MORE</strong>,<br>THEN SCROLL DOWN.</p><span class="moreIcon">⌄<small>View More</small></span></div>
+      <div class="installStep"><p>TAP <strong>ADD TO HOME SCREEN.</strong></p><span class="controlExample">⊞ &nbsp; Add to Home Screen</span></div>
+      <div class="installStep"><p>TURN <strong>OPEN AS WEB APP OFF.</strong></p><span class="controlExample toggleExample">Open as Web App <span class="offSwitch"><i></i></span><b>OFF</b></span></div>
+      <div class="installStep"><p>TAP <strong>ADD.</strong></p><span class="controlExample addExample">Add to Home… <b>Add</b></span></div>
+      <p class="installFinish">NOW CLOSE THIS BROWSER WINDOW. GO TO YOUR HOME SCREEN AND OPEN YOUR NEW <strong>ROCK ID</strong> ICON. THEN TAP SKIP, TAP OFFLINE USE, AND DOWNLOAD FOR OFFLINE USE.</p>
+      <button id="introStart" type="button">SKIP IF ALREADY INSTALLED</button>
+    </main>
+  </section>
   <nav id="appNav" aria-label="Rock key navigation">
-    <div id="navControls"><button id="navBack" type="button">← Back</button><button id="navHome" type="button">Home</button><button id="navIndex" type="button">Rock Index</button></div>
-    <div id="navMeta"><button id="setupOpen" type="button">Setup</button><span id="pageName" role="status" aria-live="polite">Rock Image ID Key</span>
+    <div id="navControls"><button id="navBack" type="button">← Back</button><button id="navHome" type="button">Home</button><button id="navIndex" type="button">Rock Index</button><button id="navInstall" type="button">Instructions</button></div>
+    <div id="navMeta"><span id="pageName" role="status" aria-live="polite">Rock Image ID Key</span>
     <details id="offlineControls">
       <summary>Offline use</summary>
       <div id="offlinePanel">
@@ -181,6 +203,7 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  document.getElementById('navHome').onclick=()=>route(START_PAGE);
  document.getElementById('navIndex').onclick=()=>route('RockIndex.html');
  document.getElementById('introStart').onclick=()=>route(START_PAGE,'replace');
+ document.getElementById('navInstall').onclick=()=>{intro.hidden=false;};
  addEventListener('popstate',event=>{
   const page=valid(fromHash())?fromHash():START_PAGE;
   trail=savedTrail(event.state,page);render(page,'none');
@@ -203,77 +226,6 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
   </script>
 <script src="offline-assets.js"></script>
 <script src="offline.js"></script>
-<style>
-#introSetup{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:11;width:min(340px,calc(100vw - 36px));padding:18px 20px;border:3px solid #bd1723;border-radius:12px;background:#fff;color:#bd1723;font:800 clamp(20px,5vw,28px)/1.25 system-ui;cursor:pointer;box-shadow:0 4px 18px #0008}
-#introSetup[hidden]{display:none}
-#introStart:disabled{cursor:default;opacity:1}
-#introScreen[hidden] ~ #introSetup{display:none}
-#appNav #setupOpen{padding:2px 5px;min-height:26px;font-size:12px;background:transparent;color:#c6e5ff;border:0;text-decoration:underline}
-#setupStrip{position:fixed;left:10px;right:10px;top:10px;z-index:25;box-sizing:border-box;max-width:650px;margin:auto;padding:12px;border:2px solid #95c6e7;border-radius:12px;background:#fff;color:#102b50;font:14px/1.4 system-ui;box-shadow:0 4px 18px #0007;max-height:45dvh;overflow:auto}#setupStrip[hidden]{display:none}#setupStrip button{padding:9px;min-height:40px;border:1px solid #759abb;border-radius:8px;background:#102b50;color:white;font:600 13px system-ui;cursor:pointer}#setupExpand{float:right;margin-left:8px}#setupStrip strong{display:block;padding:7px 0}#setupStripText{margin:8px 0}#setupStrip .setup-red{color:#b51620;font-weight:800}body:has(#setupStrip:not([hidden])) #introSetup{display:none}
-#setupDialog{position:fixed;inset:0;margin:auto;box-sizing:border-box;width:min(600px,calc(100% - 20px));max-height:calc(100dvh - 20px);padding:22px;border:1px solid #95c6e7;border-radius:16px;background:#f7faff;color:#102b50;font:16px/1.5 system-ui;overflow:auto;z-index:30}
-#setupDialog::backdrop{background:#000b}#setupDialog h2{margin:8px 0 16px;font-size:25px}#setupDialog button,#setupDialog select{font:inherit;border:1px solid #759abb;border-radius:8px;padding:10px 14px;min-height:44px;cursor:pointer}#setupDialog button{background:#102b50;color:white}#setupDialog button:disabled{opacity:.45;cursor:default}#setupDialog select{width:100%;background:white;color:#102b50}#setupDialog .setup-close{float:right;background:white;color:#102b50}#setupDialog .setup-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}#setupDialog .setup-note{background:#e6f0fa;padding:12px;border-radius:8px}#setupDialog .setup-red{color:#b51620;font-weight:700}#setupDialog .setup-picture{border:1px solid #abc0d4;border-radius:12px;background:white;padding:14px;margin:14px 0}#setupDialog .setup-picture small{display:block;color:#52677d;margin-bottom:12px}#setupDialog .setup-path{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#setupDialog .circled{border:3px solid #d92535;border-radius:50%;padding:8px 12px;display:inline-block}#setupDialog li{margin:10px 0}#setupDialog progress{width:100%;height:15px}#setupDialog a{color:#086aa7}#setupDialog button:focus-visible{outline:3px solid #d99b12;outline-offset:3px}
-</style>
-<button id="introSetup" type="button">Set up for offline use</button>
-<aside id="setupStrip" hidden aria-label="Icon setup instructions"><button id="setupExpand" type="button">Expand instructions</button><strong>Create your Rock ID icon</strong><div id="setupStripText"></div><button id="setupContinue" type="button">Continue setup - I’ve opened my icon</button></aside>
-<dialog id="setupDialog" aria-labelledby="setupTitle">
-<button class="setup-close" id="setupClose" type="button">Close ×</button>
-<p id="setupCount"></p><h2 id="setupTitle" tabindex="-1"></h2><div id="setupBody"></div><div class="setup-actions" id="setupActions"></div>
-</dialog>
-<script>
-(()=>{
- const dialog=document.getElementById('setupDialog'),body=document.getElementById('setupBody'),actions=document.getElementById('setupActions');
- const source=document.getElementById('offlineStatus'),download=document.getElementById('offlineDownload'),progress=document.getElementById('offlineProgress');
- const key='rock-setup-progress';
- const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
- const mac=/Mac/.test(navigator.platform);
- let choice=ios?(/CriOS/.test(navigator.userAgent)?'chrome-ios':'safari-ios'):mac?(/Chrome/.test(navigator.userAgent)?'chrome-mac':'safari-mac'):'chrome-win';
- let step=0,ack=false,promptEvent=null;
- try{const saved=JSON.parse(localStorage.getItem(key));if(saved&&['chrome-ios','safari-ios','chrome-mac','chrome-win','safari-mac'].includes(saved.choice)){choice=saved.choice;step=Math.min(4,Math.max(0,Number(saved.step)||0));ack=!!saved.ack;}}catch{}
- addEventListener('beforeinstallprompt',event=>{event.preventDefault();promptEvent=event;if(dialog.open&&step===1)render();});
- function hideSetupPrompt(){
-  const ready=ack||window.matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-  document.getElementById('introSetup').hidden=ready;
-  const start=document.getElementById('introStart');
-  start.disabled=!ready;
-  start.setAttribute('aria-label',ready?"Let's go to the Rock Image ID Key":'Complete setup using the red button first');
- }
- hideSetupPrompt();
- function save(){hideSetupPrompt();try{localStorage.setItem(key,JSON.stringify({choice,step,ack}));}catch{}}
- function showStrip(){
-  const phone=choice.endsWith('ios');
-  document.getElementById('setupStripText').innerHTML=phone?'Tap <b>… → Share → View More</b>, then <b>scroll down → Add to Home Screen</b>.<br><span class="setup-red">Turn Open as Web App OFF</span>, then tap <b>Add</b>.':choice==='safari-mac'?'<b>Safari: File → Add to Dock → Add.</b> Then open the new Dock icon.':'<b>Chrome: … → Cast, save, and share → Install page as app.</b> Or use the Install icon in the address bar. Then open the new icon.';
-  document.getElementById('setupStrip').hidden=false;
-  if(dialog.open)dialog.close();
- }
- function go(n){step=n;save();if(n===1){showStrip();return;}document.getElementById('setupStrip').hidden=true;if(!dialog.open)dialog.showModal();render();}
- document.getElementById('setupExpand').onclick=()=>{document.getElementById('setupStrip').hidden=true;dialog.showModal();render();};
- document.getElementById('setupContinue').onclick=()=>{ack=true;go(3);};
- function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;actions.append(b);return b;}
- function render(){
-  const phone=choice.endsWith('ios');actions.replaceChildren();document.getElementById('setupCount').textContent='Step '+(step+1)+' of 5';
-  const title=['Choose your device','Create your icon','Open your new icon','Download the rock key','Test without internet'][step];document.getElementById('setupTitle').textContent=title;
-  if(step===0){body.innerHTML='<p>Save the app for use without internet. First create an icon, then open it and download the images.</p><label for="setupDevice">Suggested device and browser</label><select id="setupDevice"><option value="chrome-mac">Chrome - Mac</option><option value="chrome-win">Chrome - Windows</option><option value="chrome-ios">Chrome - iPhone / iPad</option><option value="safari-mac">Safari - Mac</option><option value="safari-ios">Safari - iPhone / iPad</option></select><p>Change this selection if the suggestion is wrong.</p>';const select=document.getElementById('setupDevice');select.value=choice;select.onchange=()=>{choice=select.value;ack=false;save();};}
-  if(step===1){
-   if(phone)body.innerHTML='<p>Keep Wi-Fi on. Use this sequence to make a Home Screen shortcut:</p><div class="setup-picture"><small>Illustrated controls - appearance varies by browser</small><div class="setup-path"><span class="circled">…</span><span>→</span><span class="circled">Share</span><span>→</span><span class="circled">View More</span></div></div><ol><li>Tap the <b>three dots (…) at the bottom right</b>, then <b>Share</b>. If Share is already visible, tap it directly.</li><li>Tap <b>View More</b>, then <b>scroll down</b> and tap <b>Add to Home Screen</b>. If the full list is already open, skip View More.</li><li class="setup-red">Turn Open as Web App OFF.</li><li>Name it <b>Rock ID</b> and tap <b>Add</b>.</li></ol><p class="setup-note">This shortcut opens your default browser. No bookmark-first step is needed. If the link opened inside Messages, open it in your browser to find these controls.</p>';
-   else if(choice==='safari-mac')body.innerHTML='<div class="setup-picture"><small>Safari menu - illustrated controls</small><div class="setup-path"><span class="circled">File</span> → <span class="circled">Add to Dock</span></div></div><ol><li>In Safari, choose <b>File → Add to Dock</b> (macOS Sonoma 14 or later).</li><li>Name it <b>Rock ID</b>, then click <b>Add</b>.</li><li>For an actual desktop icon: Control-click its Dock icon → <b>Options → Show in Finder</b>. Select the app → <b>File → Make Alias</b>. Drag the alias to your desktop.</li></ol>';
-   else body.innerHTML='<div class="setup-picture"><small>Chrome menu - illustrated controls</small><div class="setup-path"><span class="circled">…</span> → Cast, save, and share → <span class="circled">Install page as app</span></div></div><p>Use that menu, or the Install icon beside the address bar. Confirm <b>Install</b>.</p>'+ (choice==='chrome-win'?'<p>For a desktop shortcut, open <b>chrome://apps</b> in Chrome. Right-click Rock Image ID Key → <b>Create shortcut → Desktop → Create</b>.</p>':'<p>For a desktop icon, Control-click the running app’s Dock icon → <b>Options → Show in Finder</b>. Select the app → <b>File → Make Alias</b>. Drag the alias to your desktop.</p>');
-   if(promptEvent&&!phone&&choice!=='safari-mac')button('Install app',async()=>{const current=promptEvent;promptEvent=null;await current.prompt();await current.userChoice;render();});
-  }
-  if(step===2){body.innerHTML='<p class="setup-note"><b>Stay connected to Wi-Fi.</b> Return to your '+(phone?'Home Screen':'desktop or Dock')+' and open the new <b>Rock ID</b> icon.</p><p>In that window, open <b>Setup</b> (or <b>Set up for offline use</b> on the welcome screen) to return here.</p><p>Then press the button below. We cannot reliably detect whether a browser shortcut opened this page.</p>';button('I’ve opened my icon',()=>{ack=true;go(3);});}
-  if(step===3){body.innerHTML='<p>Save all '+window.ROCK_OFFLINE.imageCount+' images on this device. Use Wi-Fi and keep this window open until it says <b>Ready offline</b>.</p><button id="setupDownload" type="button"></button><p id="setupStatus" role="status" aria-live="polite"></p><progress id="setupProgress" aria-label="Download progress"></progress><p>You can close this guide and resume later. An icon alone does not save the images.</p>';document.getElementById('setupDownload').onclick=()=>download.click();sync();}
-  if(step===4){body.innerHTML='<p>'+(phone?'Turn on <b>Airplane Mode</b> and also turn <b>Wi-Fi off</b>.':'Turn <b>Wi-Fi off</b> and disconnect any wired internet connection.')+'</p><ol><li>Close the rock key and reopen the same <b>Rock ID</b> icon.</li><li>Open several rock pages and check their images.</li><li>Restore your connection afterward.</li></ol><p class="setup-note">The download check confirms saved files. Your offline test confirms this icon can open them. Wikipedia and Rockd links still require internet.</p>';button('Done - close setup',()=>dialog.close());}
-  if(step===1)button('Show browser - keep instructions handy',showStrip);
-  if(step>0)button('Back',()=>go(step-1));
-  if(step<4&&step!==2){const next=button(step===3?'Continue to offline test':'Next',()=>go(step+1));next.id='setupNext';if(step===3)next.disabled=source.dataset.ready!=='true';}
-  document.getElementById('setupTitle').focus();
- }
- function sync(){if(!dialog.open||step!==3)return;const b=document.getElementById('setupDownload');if(!b)return;b.textContent=download.textContent;b.disabled=download.disabled;document.getElementById('setupStatus').textContent=source.textContent;const p=document.getElementById('setupProgress');p.max=progress.max;p.value=progress.value;const next=document.getElementById('setupNext');if(next)next.disabled=source.dataset.ready!=='true';}
- new MutationObserver(sync).observe(document.getElementById('offlinePanel'),{subtree:true,childList:true,characterData:true,attributes:true});
- function open(){if(!dialog.open){if(step===1){showStrip();return;}document.getElementById('setupStrip').hidden=true;dialog.showModal();render();}}
- if(step===1&&!ack)showStrip();
- document.getElementById('setupOpen').onclick=open;document.getElementById('introSetup').onclick=open;document.getElementById('setupClose').onclick=()=>dialog.close();
-})();
-</script>
 
 </body>
 </html>

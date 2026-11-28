@@ -9,6 +9,12 @@
   "theme_color": "#102b50",
   "icons": [
     {
+      "src": "rock-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "rock-icon.png",
       "sizes": "512x512",
       "type": "image/png",

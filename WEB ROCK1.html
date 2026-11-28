@@ -145,11 +145,14 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 #instructionsToggle{width:100%;min-height:28px;padding:5px 8px;border:1px solid white;border-radius:7px;background:transparent;color:white;font:700 13px/1.1 Arial,sans-serif;cursor:pointer}
 .instructionsCollapsed #instructionsToggle{min-height:44px;font-size:17px}
 .instructionsCollapsed #introStart{min-height:44px;font-size:15px}
+.platformPicker{display:flex;align-items:center;justify-content:center;gap:7px;font:700 12px/1.1 Arial,sans-serif}
+#installPlatform{max-width:70%;min-height:24px;border-radius:6px;background:white;color:#102b50;border:1px solid #9bc6e7;font:700 12px Arial,sans-serif;padding:3px}
+.instructionsCollapsed .platformPicker{font-size:15px}.instructionsCollapsed #installPlatform{min-height:40px;font-size:16px}
 </style></head>
 <body>
   <section id="introScreen" aria-labelledby="installTitle">
     <main id="installGuide" class="instructionsCollapsed">
-      <header class="installAudioHeader"><h1 id="installTitle" class="audioScreenTitle">Tap the Listen button for instructions</h1><span class="audioTitle">Listen: create your Home Screen icon</span><div class="audioButtons"><button type="button" data-audio="installAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="installAudio">↺ Start over</button></div><span class="audioError" id="installAudioError" role="status" hidden></span><audio id="installAudio" preload="none" aria-label="Listen: create your Home Screen icon"><source src="audio/create-home-screen-icon.m4a" type="audio/mp4"></audio><button id="instructionsToggle" type="button" aria-expanded="false">Show written instructions</button></header>
+      <header class="installAudioHeader"><h1 id="installTitle" class="audioScreenTitle">Tap the Listen button for instructions</h1><label class="platformPicker" for="installPlatform">Your phone: <select id="installPlatform"><option value="ios">iPhone / iPad</option><option value="android">Android (Chrome)</option></select></label><span class="audioTitle">Listen: create your Home Screen icon</span><div class="audioButtons"><button type="button" data-audio="installAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="installAudio">↺ Start over</button></div><span class="audioError" id="installAudioError" role="status" hidden></span><audio id="installAudio" preload="none" aria-label="Listen: create your Home Screen icon"><source src="audio/create-home-screen-icon.m4a" type="audio/mp4"></audio><button id="instructionsToggle" type="button" aria-expanded="false">Show written instructions</button></header>
       <div class="installStep withIcon"><p><strong>SAFARI:</strong> TAP (…) AT THE LOWER RIGHT, THEN SHARE.<br><strong>CHROME:</strong> TAP SHARE AT THE UPPER RIGHT BESIDE THE ADDRESS.</p><span class="firstStepIcons"><span class="dotsIcon" aria-label="Three dots icon">•••</span><span class="shareIcon" aria-label="Share icon"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></div>
       <div class="installStep withIcon"><p>TAP <strong>VIEW MORE</strong>,<br>THEN SCROLL DOWN.</p><span class="moreIcon">⌄<small>View More</small></span></div>
       <div class="installStep"><p>TAP <strong>ADD TO HOME SCREEN.</strong></p><span class="controlExample">⊞ &nbsp; Add to Home Screen</span></div>
@@ -262,6 +265,31 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
   </script>
 <script>
 (() => {
+ const picker=document.getElementById('installPlatform');
+ const installAudio=document.getElementById('installAudio');
+ const steps=Array.from(document.querySelectorAll('#installGuide > .installStep'));
+ const iosSteps=steps.map(step=>step.innerHTML);
+ const androidSteps=[
+   '<p>OPEN THIS PAGE IN <strong>CHROME.</strong></p><span class="controlExample">Chrome on Android</span>',
+   '<p>TAP THE <strong>VERTICAL DOTS ⋮</strong><br>BESIDE THE WEBSITE ADDRESS.</p><span class="dotsIcon">⋮</span>',
+   '<p>TAP <strong>INSTALL AND CREATE SHORTCUT,</strong><br>THEN <strong>INSTALL.</strong></p>',
+   '<p>YOUR MENU MAY SAY <strong>INSTALL APP</strong><br>OR <strong>ADD TO HOME SCREEN.</strong></p>',
+   '<p>CONFIRM <strong>INSTALL</strong> OR <strong>ADD.</strong><br>THEN OPEN YOUR NEW <strong>ROCK ID</strong> ICON.</p>'
+ ];
+ const isAndroid=/Android/i.test(navigator.userAgent);
+ let selected=isAndroid?'android':'ios';
+ try{const saved=localStorage.getItem('rock-install-platform');if(saved==='ios'||saved==='android')selected=saved;}catch(e){}
+ function selectPlatform(value){
+   picker.value=value;
+   installAudio.pause();
+   installAudio.querySelector('source').src=value==='android'?'audio/android-home-screen-icon.m4a':'audio/create-home-screen-icon.m4a';
+   installAudio.load();
+   installAudio.setAttribute('aria-label',value==='android'?'Android installation audio':'iPhone and iPad installation audio');
+   steps.forEach((step,i)=>{step.innerHTML=value==='android'?androidSteps[i]:iosSteps[i];});
+   document.getElementById('installAudioError').hidden=true;
+ }
+ selectPlatform(selected);
+ picker.addEventListener('change',()=>{selectPlatform(picker.value);try{localStorage.setItem('rock-install-platform',picker.value);}catch(e){}});
  const toggle=document.getElementById('instructionsToggle');
  toggle.addEventListener('click',()=>{
    const collapsed=document.getElementById('installGuide').classList.toggle('instructionsCollapsed');

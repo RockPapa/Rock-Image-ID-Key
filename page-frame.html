@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rock ID page</title></head><body>
+<script>
+(() => {
+  'use strict';
+  const page = decodeURIComponent(location.hash.replace(/^#page=/, ''));
+  const pages = parent.ROCK_PAGES;
+  if (!pages || !Object.hasOwn(pages, page)) {
+    document.body.textContent = 'Open this page through Rock ID.';
+    return;
+  }
+  const base = document.createElement('base');
+  base.href = new URL('./', location.href).href;
+  const html = pages[page].replace(/<head([^>]*)>/i, '<head$1>' + base.outerHTML);
+  // Keep this real document's URL and service-worker controller while loading
+  // the embedded rock page and its scripts, images, links and image maps.
+  document.open();
+  document.write(html);
+  document.close();
+})();
+</script></body></html>

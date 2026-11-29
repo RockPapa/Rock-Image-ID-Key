@@ -223,10 +223,11 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
   intro.hidden=true;currentPage=page;
   const title=labels[page]||'Rock Image ID Key';
   status.textContent=title;document.title=title+' | Rock Image ID Key';
-  const base=document.createElement('base');base.href=new URL('.',location.href).href;
-  // Replace the old frame so its srcdoc changes do not build child-frame history.
+  // A real same-origin frame keeps Chromium subresource requests under the
+  // service worker after a cold offline launch; srcdoc frames do not.
+  // Replacing the frame also avoids building child-frame history.
   const next=frame.cloneNode(false);next.title=title;
-  next.srcdoc=pages[page].replace(/<head([^>]*)>/i,'<head$1>'+base.outerHTML);
+  next.src=new URL('page-frame.html',location.href).href+'#page='+encodeURIComponent(page);
   frame.replaceWith(next);frame=next;
   if(mode!=='none')history[mode==='push'?'pushState':'replaceState']({rockNavigation:1,owner,trail:[...trail]},'','#page='+encodeURIComponent(page));
   back.disabled=trail.length<=1&&page===START_PAGE;

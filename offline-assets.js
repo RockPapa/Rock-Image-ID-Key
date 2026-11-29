@@ -1,10 +1,14 @@
 self.ROCK_OFFLINE = {
-  "version": "487416b9e22ff00e",
+  "version": "2e14b2cef4777a11",
   "imageCount": 297,
   "files": [
     {
       "url": "WEB ROCK1.html",
-      "bytes": 817337
+      "bytes": 817394
+    },
+    {
+      "url": "page-frame.html",
+      "bytes": 867
     },
     {
       "url": "offline.js",

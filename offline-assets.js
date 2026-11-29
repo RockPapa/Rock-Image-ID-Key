@@ -1,5 +1,5 @@
 self.ROCK_OFFLINE = {
-  "version": "05335d3f3c63c50e",
+  "version": "6dc3570fb46a4553",
   "imageCount": 297,
   "files": [
     {
@@ -24,15 +24,15 @@ self.ROCK_OFFLINE = {
     },
     {
       "url": "audio/create-home-screen-icon.m4a",
-      "bytes": 1067249
+      "bytes": 1062151
     },
     {
       "url": "audio/download-for-offline-use.m4a",
-      "bytes": 982472
+      "bytes": 977318
     },
     {
       "url": "audio/android-home-screen-icon.m4a",
-      "bytes": 704774
+      "bytes": 700991
     },
     {
       "url": "rock-icon-192.png",

@@ -162,7 +162,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 <body>
   <section id="introScreen" aria-labelledby="installTitle">
     <main id="installGuide" class="audioOnlySetup">
-      <header class="installAudioHeader"><h1 id="installTitle" class="audioScreenTitle">Tap the Listen button for instructions</h1><label class="platformPicker" for="installPlatform">Your phone: <select id="installPlatform"><option value="ios">iPhone / iPad</option><option value="android">Android (Chrome)</option></select></label><span class="audioTitle">Listen: create your Home Screen icon</span><div class="audioButtons"><button type="button" data-audio="installAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="installAudio">↺ Start over</button></div><span class="audioError" id="installAudioError" role="status" hidden></span><audio id="installAudio" preload="none" aria-label="Listen: create your Home Screen icon"><source src="audio/create-home-screen-icon.m4a" type="audio/mp4"></audio><div id="shareReminder"><svg width="44" height="48" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look for this Share symbol<br><small>In your browser — example only</small></span></div><button id="shareHelpToggle" type="button">Where is Share?</button></header>
+      <header class="installAudioHeader"><h1 id="installTitle" class="audioScreenTitle">Tap the Listen button for instructions</h1><label class="platformPicker" for="installPlatform">Your phone: <select id="installPlatform"><option value="ios">iPhone / iPad</option><option value="android">Android (Chrome)</option></select></label><span class="audioTitle">Listen: create your Home Screen icon</span><div class="audioButtons"><button type="button" data-audio="installAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="installAudio">↺ Start over</button></div><span class="audioError" id="installAudioError" role="status" hidden></span><audio id="installAudio" preload="auto" aria-label="Listen: create your Home Screen icon"><source src="audio/create-home-screen-icon.m4a" type="audio/mp4"></audio><div id="shareReminder"><svg width="44" height="48" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look for this Share symbol<br><small>In your browser — example only</small></span></div><button id="shareHelpToggle" type="button">Where is Share?</button></header>
       <button id="introStart" type="button">SKIP IF YOU ALREADY DID THIS PART</button>
     </main>
   </section>
@@ -183,7 +183,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
       <summary>Tap here to finish installation</summary>
       <div id="offlinePanel">
       <button id="offlineClose" type="button" aria-label="Close offline download panel">Close ×</button>
-      <div class="downloadAudioGuide"><span class="audioTitle">Listen: download for offline use</span><div class="audioButtons"><button type="button" data-audio="downloadAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="downloadAudio">↺ Start over</button></div><span class="audioError" id="downloadAudioError" role="status" hidden></span><audio id="downloadAudio" preload="none" aria-label="Listen: download for offline use"><source src="audio/download-for-offline-use.m4a" type="audio/mp4"></audio></div>
+      <div class="downloadAudioGuide"><span class="audioTitle">Listen: download for offline use</span><div class="audioButtons"><button type="button" data-audio="downloadAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="downloadAudio">↺ Start over</button></div><span class="audioError" id="downloadAudioError" role="status" hidden></span><audio id="downloadAudio" preload="metadata" aria-label="Listen: download for offline use"><source src="audio/download-for-offline-use.m4a" type="audio/mp4"></audio></div>
       <button id="offlineDownload" type="button">Download for offline use</button>
       <progress id="offlineProgress" value="0" max="1" aria-label="Offline download progress"></progress>
       <button id="installationHelp" type="button">Listen to setup guide</button>
@@ -330,23 +330,31 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  guides.forEach(guide=>{
    const button=document.querySelector('[data-audio="'+guide.id+'"]');
    const error=document.getElementById(guide.id+'Error');
-   let loading=false, attempt=0;
+   let loading=false, attempt=0, waitTimer;
+   function stopWaitTimer(){clearTimeout(waitTimer);waitTimer=undefined;}
    function update(){button.textContent=loading?'Loading…':guide.paused?'▶ Listen':'Ⅱ Pause';button.setAttribute('aria-pressed',String(!guide.paused));}
-   function waiting(message){loading=true;error.textContent=message;error.hidden=false;update();}
-   function clearWaiting(){loading=false;error.hidden=true;update();}
+   function waiting(message){
+     loading=true;error.textContent=message;error.hidden=false;update();
+     if(waitTimer===undefined)waitTimer=setTimeout(()=>{
+       waitTimer=undefined;
+       if(!loading)return;
+       error.textContent='Audio is taking longer than usual to load. Keep this page open. If it stays silent, tap Start over to retry. Wi-Fi may help if your mobile signal is weak.';
+     },12000);
+   }
+   function clearWaiting(){stopWaitTimer();loading=false;error.hidden=true;update();}
    async function play(){
      const ticket=++attempt;
      waiting('Please wait… Petricia will begin shortly.');
      try{await guide.play();}catch(e){
        if(ticket!==attempt)return;
-       loading=false;
+       stopWaitTimer();loading=false;
        if(e.name==='AbortError'){error.hidden=true;}
        else{error.textContent='Audio could not play. Check your connection and tap Listen again.';error.hidden=false;}
        update();
      }
    }
    button.addEventListener('click',()=>guide.paused?play():guide.pause());
-   document.querySelector('[data-restart="'+guide.id+'"]').addEventListener('click',()=>{guide.currentTime=0;play();});
+   document.querySelector('[data-restart="'+guide.id+'"]').addEventListener('click',()=>{if(loading)guide.load();else guide.currentTime=0;play();});
    guide.addEventListener('play',()=>{guides.forEach(other=>{if(other!==guide)other.pause();});update();});
    guide.addEventListener('playing',clearWaiting);
    guide.addEventListener('waiting',()=>{if(!guide.paused)waiting('Please wait… Petricia’s audio is loading.');});

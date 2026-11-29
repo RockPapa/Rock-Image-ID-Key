@@ -106,15 +106,11 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 #introScreen[hidden]{display:none}
 #installGuide{width:100%;max-width:570px;height:100%;max-height:100%;margin:auto;display:grid;grid-template-rows:auto repeat(5,minmax(0,1fr)) auto auto;gap:clamp(3px,1vh,10px);box-sizing:border-box}
 #installGuide h1{margin:0;text-decoration:underline;font-size:clamp(16px,min(4.7vw,3.8vh),29px);line-height:1.1;font-weight:800}
-.installStep{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:0}.installStep.withIcon{flex-direction:row;justify-content:space-between;gap:8px;padding:0 5%}
-.installStep:first-of-type p{font-size:clamp(11px,min(3.3vw,2.6vh),20px)}
-.installStep p{margin:0;font-size:clamp(12px,min(3.8vw,3vh),23px);line-height:1.16;font-weight:700}.installStep small{font-size:.7em;font-weight:500}
 .controlExample{display:flex;align-items:center;gap:10px;background:#303034;color:white;border-radius:12px;padding:6px 12px;font-size:clamp(12px,min(3.4vw,2.7vh),21px);line-height:1.1;box-shadow:0 3px 5px #0003}
 .firstStepIcons{display:flex;flex-direction:column;align-items:center;gap:4px;flex:none}.dotsIcon{display:block;background:#242428;border-radius:20px;padding:5px 9px;font:bold 18px/1 Arial;color:white}
 .shareIcon{display:flex;align-items:center;justify-content:center;flex:none;width:clamp(34px,8vh,58px);height:clamp(34px,8vh,58px);background:#242428;border-radius:10px;font-size:clamp(30px,6vh,46px);font-weight:700}
 .moreIcon{flex:none;text-align:center;background:#202024;border-radius:12px;padding:0 8px 5px;font-size:clamp(25px,5vh,38px);line-height:.85}.moreIcon small{display:block;font-size:11px;line-height:1.3;margin-top:4px}
 .offSwitch{width:38px;height:23px;border-radius:20px;background:#75757b;display:inline-flex;align-items:center;padding:2px}.offSwitch i{width:19px;height:19px;border-radius:50%;background:white}.toggleExample b{font-size:.8em;color:#fff1a8}.addExample b{background:#3399ff;border-radius:18px;padding:6px 15px;margin-left:12px}
-.installFinish{margin:0;font-size:clamp(12px,min(3.6vw,2.8vh),21px);line-height:1.18;font-weight:750}
 #introStart{display:block;width:100%;height:auto;min-height:36px;padding:7px 8px;margin:0;background:#fff;color:#153b66;border:2px solid #fff;border-radius:9px;font:700 clamp(12px,min(3.5vw,2.8vh),19px)/1.15 Arial,sans-serif;cursor:pointer}
 #introStart:focus-visible{outline:3px solid #ffdc55;outline-offset:2px}
 @supports(height:100dvh){#introScreen{height:100dvh}}
@@ -136,42 +132,30 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 #offlinePanel{max-height:calc(var(--app-height,100dvh) - var(--nav-height,70px) - 20px);overflow-y:auto}
 #installGuide .audioScreenTitle{font-size:17px;line-height:1.15;text-decoration:none;text-align:center}
 #introScreen .audioTitle{display:none}
-#installGuide.instructionsCollapsed .audioScreenTitle{font-size:25px;line-height:1.2}
-#installGuide.instructionsCollapsed{display:flex;flex-direction:column;justify-content:center;gap:24px}
-.instructionsCollapsed .installStep,.instructionsCollapsed .installFinish{display:none}
-.instructionsCollapsed .installAudioHeader{gap:16px}
-.instructionsCollapsed .audioTitle{font-size:20px;line-height:1.25;text-align:center}
-.instructionsCollapsed .audioButtons button{min-height:48px;font-size:18px}
-#instructionsToggle{width:100%;min-height:28px;padding:5px 8px;border:1px solid white;border-radius:7px;background:transparent;color:white;font:700 13px/1.1 Arial,sans-serif;cursor:pointer}
-.instructionsCollapsed #instructionsToggle{min-height:44px;font-size:17px}
-.instructionsCollapsed #introStart{min-height:44px;font-size:15px}
+#installGuide.audioOnlySetup .audioScreenTitle{font-size:25px;line-height:1.2}
+#installGuide.audioOnlySetup{display:flex;flex-direction:column;justify-content:center;gap:24px}
+.audioOnlySetup .installAudioHeader{gap:16px}
+.audioOnlySetup .audioTitle{font-size:20px;line-height:1.25;text-align:center}
+.audioOnlySetup .audioButtons button{min-height:48px;font-size:18px}
+.audioOnlySetup #introStart{min-height:44px;font-size:15px}
 .platformPicker{display:flex;align-items:center;justify-content:center;gap:7px;font:700 12px/1.1 Arial,sans-serif}
 #installPlatform{max-width:70%;min-height:24px;border-radius:6px;background:white;color:#102b50;border:1px solid #9bc6e7;font:700 12px Arial,sans-serif;padding:3px}
-.instructionsCollapsed .platformPicker{font-size:15px}.instructionsCollapsed #installPlatform{min-height:40px;font-size:16px}
+.audioOnlySetup .platformPicker{font-size:15px}.audioOnlySetup #installPlatform{min-height:40px;font-size:16px}
 #shareReminder{display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid #ffffff80;border-radius:9px;padding:8px;color:white;font:700 16px/1.25 Arial,sans-serif}
 #shareReminder small{font-size:12px;font-weight:400}#shareReminder svg{flex:none}
 #shareHelpToggle{min-height:32px;border:1px solid white;border-radius:7px;background:transparent;color:white;font:700 14px Arial,sans-serif;cursor:pointer}
-#installGuide:not(.instructionsCollapsed) .audioScreenTitle,#installGuide:not(.instructionsCollapsed) .platformPicker,#installGuide:not(.instructionsCollapsed) #shareHelpToggle{display:none}
-#installGuide:not(.instructionsCollapsed) #shareReminder{padding:3px;font-size:12px;gap:7px}
-#installGuide:not(.instructionsCollapsed) #shareReminder svg{width:24px;height:27px}#installGuide:not(.instructionsCollapsed) #shareReminder small{font-size:10px}
 #shareHelpDialog{box-sizing:border-box;width:calc(100% - 28px);max-width:460px;max-height:calc(100dvh - 28px);border:2px solid #95c6e7;border-radius:14px;padding:22px;background:#102b50;color:white;font:18px/1.4 Arial,sans-serif}
 #shareHelpDialog::backdrop{background:#0009}#shareHelpDialog h2{font-size:22px;line-height:1.2;margin:0 0 18px}
 #shareBrowser{display:block;width:100%;min-height:44px;margin-top:5px;font-size:18px;border-radius:6px;padding:6px}
 #shareHelpDialog .shareLayoutNote{font-size:14px}#shareHelpClose{width:100%;min-height:44px;font:700 16px Arial,sans-serif;border-radius:7px;border:1px solid #95c6e7;background:white;color:#102b50}
 #shareReminder[hidden],#shareHelpToggle[hidden]{display:none!important}
-@media(max-height:600px){.instructionsCollapsed .installAudioHeader{gap:10px}#installGuide.instructionsCollapsed{gap:16px}}
+@media(max-height:600px){.audioOnlySetup .installAudioHeader{gap:10px}#installGuide.audioOnlySetup{gap:16px}}
 .offSwitch.onSwitch{background:#25c95b;justify-content:flex-end}
 </style></head>
 <body>
   <section id="introScreen" aria-labelledby="installTitle">
-    <main id="installGuide" class="instructionsCollapsed">
-      <header class="installAudioHeader"><h1 id="installTitle" class="audioScreenTitle">Tap the Listen button for instructions</h1><label class="platformPicker" for="installPlatform">Your phone: <select id="installPlatform"><option value="ios">iPhone / iPad</option><option value="android">Android (Chrome)</option></select></label><span class="audioTitle">Listen: create your Home Screen icon</span><div class="audioButtons"><button type="button" data-audio="installAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="installAudio">↺ Start over</button></div><span class="audioError" id="installAudioError" role="status" hidden></span><audio id="installAudio" preload="none" aria-label="Listen: create your Home Screen icon"><source src="audio/create-home-screen-icon.m4a" type="audio/mp4"></audio><div id="shareReminder"><svg width="44" height="48" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look for this Share symbol<br><small>In your browser — example only</small></span></div><button id="shareHelpToggle" type="button">Where is Share?</button><button id="instructionsToggle" type="button" aria-expanded="false">Show written instructions</button></header>
-      <div class="installStep withIcon"><p>TAP YOUR BROWSER’S <strong>SHARE</strong> BUTTON.<br>LOOK FOR THE SYMBOL SHOWN ABOVE.</p><span class="shareIcon" aria-label="Share icon"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
-      <div class="installStep withIcon"><p>TAP <strong>VIEW MORE</strong>,<br>THEN SCROLL DOWN.</p><span class="moreIcon">⌄<small>View More</small></span></div>
-      <div class="installStep"><p>TAP <strong>ADD TO HOME SCREEN.</strong></p><span class="controlExample">⊞ &nbsp; Add to Home Screen</span></div>
-      <div class="installStep"><p>LEAVE <strong>OPEN AS WEB APP ON.</strong></p><span class="controlExample toggleExample">Open as Web App <span class="offSwitch onSwitch"><i></i></span><b>ON</b></span></div>
-      <div class="installStep"><p>TAP <strong>ADD.</strong></p><span class="controlExample addExample">Add to Home… <b>Add</b></span></div>
-      <p class="installFinish">NEXT CLOSE THE BROWSER WINDOW. GO TO YOUR HOME SCREEN AND OPEN YOUR NEW <strong>ROCK ID</strong> ICON. THEN TAP SKIP, TAP “FINISH INSTALLATION,” AND DOWNLOAD FOR OFFLINE USE.</p>
+    <main id="installGuide" class="audioOnlySetup">
+      <header class="installAudioHeader"><h1 id="installTitle" class="audioScreenTitle">Tap the Listen button for instructions</h1><label class="platformPicker" for="installPlatform">Your phone: <select id="installPlatform"><option value="ios">iPhone / iPad</option><option value="android">Android (Chrome)</option></select></label><span class="audioTitle">Listen: create your Home Screen icon</span><div class="audioButtons"><button type="button" data-audio="installAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="installAudio">↺ Start over</button></div><span class="audioError" id="installAudioError" role="status" hidden></span><audio id="installAudio" preload="none" aria-label="Listen: create your Home Screen icon"><source src="audio/create-home-screen-icon.m4a" type="audio/mp4"></audio><div id="shareReminder"><svg width="44" height="48" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look for this Share symbol<br><small>In your browser — example only</small></span></div><button id="shareHelpToggle" type="button">Where is Share?</button></header>
       <button id="introStart" type="button">SKIP IF ALREADY INSTALLED</button>
     </main>
   </section>
@@ -181,7 +165,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
     <select id="shareBrowser"><option value="">Choose your browser</option><option value="safari">Safari</option><option value="chrome">Chrome</option><option value="brave">Brave</option><option value="firefox">Firefox</option><option value="edge">Microsoft Edge</option></select>
     <p id="shareLocation" aria-live="polite"></p>
     <p class="shareLayoutNote">Position can change with your browser version and toolbar layout. Look for the square with an arrow pointing up.</p>
-    <button id="shareHelpClose" type="button">Back to instructions</button>
+    <button id="shareHelpClose" type="button">Back to audio</button>
   </dialog>
   <nav id="appNav" aria-label="Rock key navigation">
     <div id="navControls"><button id="navBack" type="button">← Back</button><button id="navHome" type="button">Home</button><button id="navIndex" type="button">Rock Index</button></div>
@@ -193,7 +177,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
       <div class="downloadAudioGuide"><span class="audioTitle">Listen: download for offline use</span><div class="audioButtons"><button type="button" data-audio="downloadAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="downloadAudio">↺ Start over</button></div><span class="audioError" id="downloadAudioError" role="status" hidden></span><audio id="downloadAudio" preload="none" aria-label="Listen: download for offline use"><source src="audio/download-for-offline-use.m4a" type="audio/mp4"></audio></div>
       <button id="offlineDownload" type="button">Download for offline use</button>
       <progress id="offlineProgress" value="0" max="1" aria-label="Offline download progress"></progress>
-      <button id="installationHelp" type="button">View installation instructions</button>
+      <button id="installationHelp" type="button">Listen to setup guide</button>
       <span id="offlineStatus" role="status" aria-live="polite">Checking offline download…</span>
       </div>
     </details></div>
@@ -304,15 +288,6 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  document.getElementById('shareHelpClose').addEventListener('click',()=>shareDialog.close());
  const picker=document.getElementById('installPlatform');
  const installAudio=document.getElementById('installAudio');
- const steps=Array.from(document.querySelectorAll('#installGuide > .installStep'));
- const iosSteps=steps.map(step=>step.innerHTML);
- const androidSteps=[
-   '<p>OPEN THIS PAGE IN <strong>CHROME.</strong></p><span class="controlExample">Chrome on Android</span>',
-   '<p>TAP THE <strong>VERTICAL DOTS ⋮</strong><br>BESIDE THE WEBSITE ADDRESS.</p><span class="dotsIcon">⋮</span>',
-   '<p>TAP <strong>INSTALL AND CREATE SHORTCUT,</strong><br>THEN <strong>INSTALL.</strong></p>',
-   '<p>YOUR MENU MAY SAY <strong>INSTALL APP</strong><br>OR <strong>ADD TO HOME SCREEN.</strong></p>',
-   '<p>CONFIRM <strong>INSTALL</strong> OR <strong>ADD.</strong><br>THEN OPEN YOUR NEW <strong>ROCK ID</strong> ICON.</p>'
- ];
  const isAndroid=/Android/i.test(navigator.userAgent);
  let selected=isAndroid?'android':'ios';
  try{const saved=localStorage.getItem('rock-install-platform');if(saved==='ios'||saved==='android')selected=saved;}catch(e){}
@@ -324,17 +299,10 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
    installAudio.querySelector('source').src=value==='android'?'audio/android-home-screen-icon.m4a':'audio/create-home-screen-icon.m4a';
    installAudio.load();
    installAudio.setAttribute('aria-label',value==='android'?'Android installation audio':'iPhone and iPad installation audio');
-   steps.forEach((step,i)=>{step.innerHTML=value==='android'?androidSteps[i]:iosSteps[i];});
    document.getElementById('installAudioError').hidden=true;
  }
  selectPlatform(selected);
  picker.addEventListener('change',()=>{selectPlatform(picker.value);try{localStorage.setItem('rock-install-platform',picker.value);}catch(e){}});
- const toggle=document.getElementById('instructionsToggle');
- toggle.addEventListener('click',()=>{
-   const collapsed=document.getElementById('installGuide').classList.toggle('instructionsCollapsed');
-   toggle.textContent=collapsed?'Show written instructions':'Hide written instructions';
-   toggle.setAttribute('aria-expanded',String(!collapsed));
- });
  const guides=Array.from(document.querySelectorAll('#installAudio,#downloadAudio'));
  guides.forEach(guide=>{
    const button=document.querySelector('[data-audio="'+guide.id+'"]');

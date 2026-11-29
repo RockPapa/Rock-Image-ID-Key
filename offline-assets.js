@@ -1,5 +1,5 @@
 self.ROCK_OFFLINE = {
-  "version": "95f7831e14d77791",
+  "version": "1782d6180bfb3cb2",
   "imageCount": 297,
   "files": [
     {
@@ -24,7 +24,7 @@ self.ROCK_OFFLINE = {
     },
     {
       "url": "audio/create-home-screen-icon.m4a",
-      "bytes": 1092568
+      "bytes": 1048964
     },
     {
       "url": "audio/download-for-offline-use.m4a",

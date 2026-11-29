@@ -115,8 +115,12 @@
         const remaining = saved.length ? ' ' + saved.length + '/' + files.length + ' files already saved.' : '';
         display('Full offline download: about ' + mb(totalBytes) + ' MB. Use Wi-Fi and keep the app open.' + remaining);
         button.textContent = saved.length ? 'Resume offline download' : 'Download for offline use';
+        window.dispatchEvent(new Event('rock-offline-needs-download'));
       }
-    } catch (error) { display('Device storage could not be checked. Tap Download to try again.'); }
+    } catch (error) {
+      display('Device storage could not be checked. Tap Download to try again.');
+      window.dispatchEvent(new Event('rock-offline-needs-download'));
+    }
   }
 
   button.addEventListener('click', async () => {

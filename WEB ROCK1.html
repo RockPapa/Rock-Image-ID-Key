@@ -209,6 +209,8 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  const owner=location.pathname;
  const launchURL=new URL(location.href);
  const showInstallation=launchURL.searchParams.get('install')==='1';
+ const standalone=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+ let launchChecked=false;
  if(showInstallation){launchURL.searchParams.delete('install');launchURL.hash='';history.replaceState(null,'',launchURL.href);}
 
  const valid=page=>typeof page==='string'&&Object.hasOwn(pages,page);
@@ -254,8 +256,19 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  back.onclick=goBack;
  document.getElementById('navHome').onclick=()=>route(START_PAGE);
  document.getElementById('navIndex').onclick=()=>route('RockIndex.html');
- document.getElementById('introStart').onclick=()=>route(START_PAGE,'replace');
- addEventListener('rock-offline-ready',()=>{if(!showInstallation&&currentPage===null)route(START_PAGE,'replace');});
+ function openDownloadSetup(){
+  launchChecked=true;
+  route(START_PAGE,'replace');
+  document.getElementById('offlineControls').open=true;
+ }
+ document.getElementById('introStart').onclick=openDownloadSetup;
+ addEventListener('rock-offline-needs-download',()=>{
+  if(standalone&&!showInstallation&&!launchChecked)openDownloadSetup();
+ });
+ addEventListener('rock-offline-ready',()=>{
+  if(!showInstallation&&currentPage===null)route(START_PAGE,'replace');
+  if(standalone&&!showInstallation&&!launchChecked){launchChecked=true;document.getElementById('offlineControls').open=false;}
+ });
  document.getElementById('installationHelp').onclick=()=>{document.getElementById('offlineControls').open=false;intro.hidden=false;};
  addEventListener('popstate',event=>{
   const page=valid(fromHash())?fromHash():START_PAGE;

@@ -151,6 +151,11 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 #shareReminder[hidden],#shareHelpToggle[hidden]{display:none!important}
 @media(max-height:600px){.audioOnlySetup .installAudioHeader{gap:10px}#installGuide.audioOnlySetup{gap:16px}}
 .offSwitch.onSwitch{background:#25c95b;justify-content:flex-end}
+#shareHelpDialog{padding:0;max-height:calc(var(--app-height,100dvh) - 24px);overflow:hidden}
+#shareHelpDialog[open]{display:flex;flex-direction:column}
+.shareHelpHeader{flex:none;padding:12px;background:#102b50;border-bottom:1px solid #95c6e755}
+#shareHelpClose{display:block;min-height:48px;padding:10px 8px;font-size:18px;line-height:1.2}
+.shareHelpBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 20px}
 </style></head>
 <body>
   <section id="introScreen" aria-labelledby="installTitle">
@@ -160,12 +165,14 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
     </main>
   </section>
   <dialog id="shareHelpDialog" aria-labelledby="shareHelpTitle">
+    <header class="shareHelpHeader"><button id="shareHelpClose" type="button" autofocus>← Back to audio instructions</button></header>
+    <div class="shareHelpBody">
     <h2 id="shareHelpTitle">Find Share on iPhone / iPad</h2>
     <label for="shareBrowser">Your browser</label>
     <select id="shareBrowser"><option value="">Choose your browser</option><option value="safari">Safari</option><option value="chrome">Chrome</option><option value="brave">Brave</option><option value="firefox">Firefox</option><option value="edge">Microsoft Edge</option></select>
     <p id="shareLocation" aria-live="polite"></p>
     <p class="shareLayoutNote">Position can change with your browser version and toolbar layout. Look for the square with an arrow pointing up.</p>
-    <button id="shareHelpClose" type="button">Back to audio</button>
+    </div>
   </dialog>
   <nav id="appNav" aria-label="Rock key navigation">
     <div id="navControls"><button id="navBack" type="button">← Back</button><button id="navHome" type="button">Home</button><button id="navIndex" type="button">Rock Index</button></div>
@@ -284,7 +291,7 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  const ua=navigator.userAgent;
  if(/CriOS/i.test(ua))browserPicker.value='chrome';else if(/FxiOS/i.test(ua))browserPicker.value='firefox';else if(/EdgiOS/i.test(ua))browserPicker.value='edge';else if(/Brave/i.test(ua))browserPicker.value='brave';
  updateShareHint();browserPicker.addEventListener('change',updateShareHint);
- document.getElementById('shareHelpToggle').addEventListener('click',()=>shareDialog.showModal());
+ document.getElementById('shareHelpToggle').addEventListener('click',()=>{shareDialog.showModal();shareDialog.querySelector('.shareHelpBody').scrollTop=0;});
  document.getElementById('shareHelpClose').addEventListener('click',()=>shareDialog.close());
  const picker=document.getElementById('installPlatform');
  const installAudio=document.getElementById('installAudio');

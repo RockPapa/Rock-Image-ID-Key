@@ -156,6 +156,8 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 .shareHelpHeader{flex:none;padding:12px;background:#102b50;border-bottom:1px solid #95c6e755}
 #shareHelpClose{display:block;min-height:48px;padding:10px 8px;font-size:18px;line-height:1.2}
 .shareHelpBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 20px 20px}
+.audioError:not([hidden]){display:block;padding:9px 10px;border-radius:7px;background:#102b50;color:white;font:700 15px/1.3 Arial,sans-serif;text-align:center}
+.downloadAudioGuide .audioError:not([hidden]){margin-top:7px;background:#254b78}
 </style></head>
 <body>
   <section id="introScreen" aria-labelledby="installTitle">
@@ -314,16 +316,29 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  guides.forEach(guide=>{
    const button=document.querySelector('[data-audio="'+guide.id+'"]');
    const error=document.getElementById(guide.id+'Error');
-   function update(){button.textContent=guide.paused?'▶ Listen':'Ⅱ Pause';button.setAttribute('aria-pressed',String(!guide.paused));}
+   let loading=false, attempt=0;
+   function update(){button.textContent=loading?'Loading…':guide.paused?'▶ Listen':'Ⅱ Pause';button.setAttribute('aria-pressed',String(!guide.paused));}
+   function waiting(message){loading=true;error.textContent=message;error.hidden=false;update();}
+   function clearWaiting(){loading=false;error.hidden=true;update();}
    async function play(){
-     error.hidden=true;
-     try{await guide.play();}catch(e){error.textContent='Audio could not play. Check your connection and tap Listen again.';error.hidden=false;}
-     update();
+     const ticket=++attempt;
+     waiting('Please wait… Petricia will begin shortly.');
+     try{await guide.play();}catch(e){
+       if(ticket!==attempt)return;
+       loading=false;
+       if(e.name==='AbortError'){error.hidden=true;}
+       else{error.textContent='Audio could not play. Check your connection and tap Listen again.';error.hidden=false;}
+       update();
+     }
    }
    button.addEventListener('click',()=>guide.paused?play():guide.pause());
    document.querySelector('[data-restart="'+guide.id+'"]').addEventListener('click',()=>{guide.currentTime=0;play();});
    guide.addEventListener('play',()=>{guides.forEach(other=>{if(other!==guide)other.pause();});update();});
-   guide.addEventListener('pause',update);guide.addEventListener('ended',update);
+   guide.addEventListener('playing',clearWaiting);
+   guide.addEventListener('waiting',()=>{if(!guide.paused)waiting('Please wait… Petricia’s audio is loading.');});
+   guide.addEventListener('pause',clearWaiting);
+   guide.addEventListener('ended',clearWaiting);
+   guide.addEventListener('emptied',()=>{attempt++;clearWaiting();});
    update();
  });
  document.getElementById('introStart').addEventListener('click',()=>document.getElementById('installAudio').pause());

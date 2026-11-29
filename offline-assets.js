@@ -1,5 +1,5 @@
 self.ROCK_OFFLINE = {
-  "version": "17949e7ee973c223",
+  "version": "d1355a2478aaf2ab",
   "imageCount": 297,
   "files": [
     {
@@ -28,7 +28,7 @@ self.ROCK_OFFLINE = {
     },
     {
       "url": "audio/download-for-offline-use.m4a",
-      "bytes": 977318
+      "bytes": 993852
     },
     {
       "url": "audio/android-home-screen-icon.m4a",

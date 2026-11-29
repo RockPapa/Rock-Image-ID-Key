@@ -160,6 +160,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 #shareHelpDialog .shareLayoutNote{font-size:14px}#shareHelpClose{width:100%;min-height:44px;font:700 16px Arial,sans-serif;border-radius:7px;border:1px solid #95c6e7;background:white;color:#102b50}
 #shareReminder[hidden],#shareHelpToggle[hidden]{display:none!important}
 @media(max-height:600px){.instructionsCollapsed .installAudioHeader{gap:10px}#installGuide.instructionsCollapsed{gap:16px}}
+.offSwitch.onSwitch{background:#25c95b;justify-content:flex-end}
 </style></head>
 <body>
   <section id="introScreen" aria-labelledby="installTitle">
@@ -168,7 +169,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
       <div class="installStep withIcon"><p>TAP YOUR BROWSER’S <strong>SHARE</strong> BUTTON.<br>LOOK FOR THE SYMBOL SHOWN ABOVE.</p><span class="shareIcon" aria-label="Share icon"><svg width="34" height="38" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
       <div class="installStep withIcon"><p>TAP <strong>VIEW MORE</strong>,<br>THEN SCROLL DOWN.</p><span class="moreIcon">⌄<small>View More</small></span></div>
       <div class="installStep"><p>TAP <strong>ADD TO HOME SCREEN.</strong></p><span class="controlExample">⊞ &nbsp; Add to Home Screen</span></div>
-      <div class="installStep"><p>TURN <strong>OPEN AS WEB APP OFF.</strong></p><span class="controlExample toggleExample">Open as Web App <span class="offSwitch"><i></i></span><b>OFF</b></span></div>
+      <div class="installStep"><p>LEAVE <strong>OPEN AS WEB APP ON.</strong></p><span class="controlExample toggleExample">Open as Web App <span class="offSwitch onSwitch"><i></i></span><b>ON</b></span></div>
       <div class="installStep"><p>TAP <strong>ADD.</strong></p><span class="controlExample addExample">Add to Home… <b>Add</b></span></div>
       <p class="installFinish">NEXT CLOSE THE BROWSER WINDOW. GO TO YOUR HOME SCREEN AND OPEN YOUR NEW <strong>ROCK ID</strong> ICON. THEN TAP SKIP, TAP “FINISH INSTALLATION,” AND DOWNLOAD FOR OFFLINE USE.</p>
       <button id="introStart" type="button">SKIP IF ALREADY INSTALLED</button>
@@ -289,7 +290,7 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  const browserPicker=document.getElementById('shareBrowser');
  const shareHints={
   '':'Choose the browser you are using above. Its Share-button location will appear here.',
-  safari:'Look for Share on the toolbar. In the compact layout, open the Page Menu / (…) beside the website address, then tap Share.',
+  safari:'In Safari’s compact layout, tap More (…) at the lower right beside the website address, then Share. In other layouts, tap the Share symbol directly on the toolbar.',
   chrome:'Look to the right of the website address for the Share symbol. The address bar may be at the top or bottom of your screen.',
   brave:'Look beside the website address for Share. If it is not visible there, open Brave’s (…) menu and look for Share; you may need to scroll the menu.',
   firefox:'Look for Share on the left side of the website address bar. Tap it to open the sharing options.',

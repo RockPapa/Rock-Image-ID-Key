@@ -1,0 +1,6 @@
+Welcome to Rock I D. These instructions are for an Android phone or tablet using Google Chrome. If you are using a different browser, open this Rock I D page in Chrome first. Stay connected to the internet. You can tap Pause at any time, or tap Start over to listen again. [[slnc 1272]]
+First, tap the three vertical dots beside Chrome's website address. This opens the Chrome menu. [[slnc 5086]]
+Look for Install and create shortcut, and tap it. Then tap Install. On some versions of Chrome, the menu may instead say Install app, or Add to Home screen. Tap that option, and follow the confirmation shown on your phone. [[slnc 7630]]
+If your phone asks you to confirm Install or Add, tap it. Give the phone a moment to create your Rock I D icon. [[slnc 5086]]
+Now go to your phone's Home Screen, or its list of apps, and find Rock I D. Tap the Rock I D icon to open it while you are still connected to the internet. If you see the setup screen, tap Skip if you already did this part. This recording may stop when you switch screens. That is okay. [[slnc 5086]]
+The download panel will open. If it is not open, tap, Tap here to finish installation. In that panel, tap Listen for the second audio guide. It will help you download the rock pictures for offline use. Adding the icon does not, by itself, download all the rock pictures.

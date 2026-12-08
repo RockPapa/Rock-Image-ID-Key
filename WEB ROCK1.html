@@ -162,7 +162,7 @@ button { transition:filter .16s ease, box-shadow .16s ease, background-color .16
 <body>
   <section id="introScreen" aria-labelledby="installTitle">
     <main id="installGuide" class="audioOnlySetup">
-      <header class="installAudioHeader"><h1 id="installTitle" class="audioScreenTitle">Tap the Listen button for instructions</h1><label class="platformPicker" for="installPlatform">Your phone: <select id="installPlatform"><option value="ios">iPhone / iPad</option><option value="android">Android (Chrome)</option></select></label><span class="audioTitle">Listen: create your Home Screen icon</span><div class="audioButtons"><button type="button" data-audio="installAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="installAudio">↺ Start over</button></div><span class="audioError" id="installAudioError" role="status" hidden></span><audio id="installAudio" preload="auto" aria-label="Listen: create your Home Screen icon"><source src="audio/create-home-screen-icon.m4a" type="audio/mp4"></audio><div id="shareReminder"><svg width="44" height="48" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look for this Share symbol<br><small>In your browser — example only</small></span></div><button id="shareHelpToggle" type="button">Where is Share?</button></header>
+      <header class="installAudioHeader"><h1 id="installTitle" class="audioScreenTitle">Tap the Listen button for instructions</h1><input type="hidden" id="installPlatform" value="ios"><span class="audioTitle">Listen: create your Home Screen icon</span><div class="audioButtons"><button type="button" data-audio="installAudio" class="audioPlay">▶ Listen</button><button type="button" data-restart="installAudio">↺ Start over</button></div><span class="audioError" id="installAudioError" role="status" hidden></span><audio id="installAudio" preload="auto" aria-label="Listen: create your Home Screen icon"><source src="audio/create-home-screen-icon.m4a" type="audio/mp4"></audio><div id="shareReminder"><svg width="44" height="48" viewBox="0 0 34 38" aria-hidden="true"><path d="M10 14H5V35H29V14H24 M17 25V3 M9 11L17 3L25 11" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Look for this Share symbol<br><small>In your browser — example only</small></span></div><button id="shareHelpToggle" type="button">Where is Share?</button></header>
       <button id="introStart" type="button">SKIP IF YOU ALREADY DID THIS PART</button>
     </main>
   </section>
@@ -315,7 +315,7 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  const requestedPlatform=new URL(location.href).searchParams.get('platform');
  const hasRequestedPlatform=requestedPlatform==='ios'||requestedPlatform==='android';
  let selected=hasRequestedPlatform?requestedPlatform:(isAndroid?'android':'ios');
- if(!hasRequestedPlatform){try{const saved=localStorage.getItem('rock-install-platform');if(saved==='ios'||saved==='android')selected=saved;}catch(e){}}
+
  function selectPlatform(value){
    picker.value=value;
    document.getElementById('installTitle').textContent=value==='android'?'Android setup — tap Listen':'iPhone / iPad setup — tap Listen';

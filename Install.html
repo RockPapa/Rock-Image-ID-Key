@@ -21,17 +21,31 @@
 </section>
 <section class="card" aria-labelledby="ios-title">
 <p class="eyebrow">Apple phone or tablet</p><h2 id="ios-title">iPhone &amp; iPad</h2><p>Use the free online setup to save Rock ID on your device.</p>
-<a class="action mobile-launch" href="https://rockpapa.github.io/Rock-Image-ID-Key/WEB%20ROCK1.html?install=1&amp;platform=ios" target="_blank" rel="noopener">Open iPhone / iPad setup</a><p class="browser-help">Opens the setup website in your browser.</p>
+<a class="action mobile-launch" href="https://rockpapa.github.io/Rock-Image-ID-Key/WEB%20ROCK1.html?install=1&amp;platform=ios" target="_blank" rel="noopener">Open iPhone / iPad setup</a><p class="browser-help">Tap once to open the setup in your browser.</p>
 <ol><li>Stay connected to the internet. Open the setup link in your browser. The iPhone / iPad guide opens automatically. Tap <strong>Listen</strong> for audio instructions.</li><li>Tap your browser's <strong>Share</strong> button, then <strong>Add to Home Screen</strong>. You may need <strong>More (…)</strong> and <strong>View More</strong> first.</li><li>Leave <strong>Open as Web App</strong> switched <strong>ON</strong> if shown, then tap <strong>Add</strong>.</li><li>Open the new <strong>Rock ID Home Screen icon</strong> while still online. Skip the icon instructions if they appear again.</li><li>Inside that app, open <strong>Tap here to finish installation</strong> and tap <strong>Download for offline use</strong>. Keep it open and your device awake until <span class="offline">Ready offline</span> appears.</li><li>Turn on <strong>Airplane Mode</strong> and turn <strong>Wi-Fi off</strong>. Close the app, reopen its Home Screen icon, and test several rock pages.</li></ol>
 <p class="note">Adding the icon alone does not save all the pictures. Finish the offline download inside the Home Screen app.</p>
 </section>
 <section class="card" aria-labelledby="android-title">
 <p class="eyebrow">Android phone or tablet</p><h2 id="android-title">Android</h2><p>Use the free online setup to save Rock ID on your device.</p>
-<a class="action mobile-launch" href="https://rockpapa.github.io/Rock-Image-ID-Key/WEB%20ROCK1.html?install=1&amp;platform=android" target="_blank" rel="noopener">Open Android setup</a><p class="browser-help">Opens the setup website in your browser.</p>
-<ol><li>Stay connected to the internet. Open the setup link in your browser. The Android guide opens automatically. Tap <strong>Listen</strong> for audio instructions.</li><li>Open your browser's <strong>menu</strong> (usually three dots). Choose <strong>Install and create shortcut → Install</strong>, <strong>Install app</strong>, or <strong>Add to Home screen</strong>, depending on your browser. If your Android browser does not offer installation, open the setup link in Chrome.</li><li>Confirm installation. Open the new <strong>Rock ID icon</strong> from your Home Screen or app list while still online.</li><li>Skip the icon instructions if they appear again. Open <strong>Tap here to finish installation</strong> and tap <strong>Download for offline use</strong>.</li><li>Keep the app open and your device awake until <span class="offline">Ready offline</span> appears. If interrupted, reconnect and tap <strong>Resume</strong>.</li><li>Turn on <strong>Airplane Mode</strong> and turn <strong>Wi-Fi off</strong>. Close the app, reopen its icon, and test several rock pages.</li></ol>
+<a id="android-setup" class="action mobile-launch" href="https://rockpapa.github.io/Rock-Image-ID-Key/WEB%20ROCK1.html?install=1&amp;platform=android" target="_blank" rel="noopener">Open Android setup</a><p class="browser-help">Tap once to open the setup in your browser.</p>
+<ol><li>Stay connected to the internet. Tap the red <strong>Open Android setup</strong> button above. It opens the setup in your browser with the Android guide already selected. Tap <strong>Listen</strong> for audio instructions.</li><li>Open your browser's <strong>menu</strong> (usually three dots). Choose <strong>Install and create shortcut → Install</strong>, <strong>Install app</strong>, or <strong>Add to Home screen</strong>, depending on your browser. If your Android browser does not offer installation, open the setup link in Chrome.</li><li>Confirm installation. Open the new <strong>Rock ID icon</strong> from your Home Screen or app list while still online.</li><li>Skip the icon instructions if they appear again. Open <strong>Tap here to finish installation</strong> and tap <strong>Download for offline use</strong>.</li><li>Keep the app open and your device awake until <span class="offline">Ready offline</span> appears. If interrupted, reconnect and tap <strong>Resume</strong>.</li><li>Turn on <strong>Airplane Mode</strong> and turn <strong>Wi-Fi off</strong>. Close the app, reopen its icon, and test several rock pages.</li></ol>
 <p class="note">You do not need to download or extract the desktop ZIP for phone or tablet setup.</p>
 </section>
 </div>
 <aside class="tip" aria-label="Offline information"><p><strong>For phones and tablets:</strong> allow about 207 MB for the current offline download, plus extra free storage. Wi-Fi is recommended. If this page opens as a file preview or inside email, use its Open in Browser option, or copy the setup link into your usual browser.</p><p><strong>What works offline?</strong> The saved rock key, pictures, and included descriptions. Wikipedia, Google, Rockd, and other external websites need internet. Restore your usual connection settings after testing. Removing the mobile app or clearing its stored data can remove the saved files; reconnect and download again if necessary.</p></aside>
 </main><footer>Rock ID · Offline rock identification</footer>
+<script>
+// Ask Android to open the user's browser, without selecting a browser brand.
+// Other devices and viewers without JavaScript retain the regular HTTPS link.
+(function () {
+  const button = document.getElementById('android-setup');
+  if (!/Android/i.test(navigator.userAgent)) return;
+  const setup = button.href;
+  button.href = 'intent://' + setup.slice('https://'.length) +
+    '#Intent;scheme=https;action=android.intent.action.VIEW;' +
+    'category=android.intent.category.BROWSABLE;' +
+    'S.browser_fallback_url=' + encodeURIComponent(setup) + ';end';
+  button.removeAttribute('target');
+})();
+</script>
 </body></html>

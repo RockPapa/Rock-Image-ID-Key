@@ -322,7 +322,7 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
    document.getElementById('shareReminder').hidden=value==='android';
    document.getElementById('shareHelpToggle').hidden=value==='android';
    installAudio.pause();
-   installAudio.querySelector('source').src=value==='android'?'audio/android-home-screen-icon.m4a':'audio/create-home-screen-icon.m4a';
+   installAudio.querySelector('source').src=value==='android'?'audio/android-default-browser.m4a':'audio/create-home-screen-icon.m4a';
    installAudio.load();
    installAudio.setAttribute('aria-label',value==='android'?'Android installation audio':'iPhone and iPad installation audio');
    document.getElementById('installAudioError').hidden=true;

@@ -312,10 +312,13 @@ window.ROCK_PAGES = {"Amphibolite.html": "\u003c!DOCTYPE html>\n\u003chtml lang=
  const picker=document.getElementById('installPlatform');
  const installAudio=document.getElementById('installAudio');
  const isAndroid=/Android/i.test(navigator.userAgent);
- let selected=isAndroid?'android':'ios';
- try{const saved=localStorage.getItem('rock-install-platform');if(saved==='ios'||saved==='android')selected=saved;}catch(e){}
+ const requestedPlatform=new URL(location.href).searchParams.get('platform');
+ const hasRequestedPlatform=requestedPlatform==='ios'||requestedPlatform==='android';
+ let selected=hasRequestedPlatform?requestedPlatform:(isAndroid?'android':'ios');
+ if(!hasRequestedPlatform){try{const saved=localStorage.getItem('rock-install-platform');if(saved==='ios'||saved==='android')selected=saved;}catch(e){}}
  function selectPlatform(value){
    picker.value=value;
+   document.getElementById('installTitle').textContent=value==='android'?'Android setup — tap Listen':'iPhone / iPad setup — tap Listen';
    document.getElementById('shareReminder').hidden=value==='android';
    document.getElementById('shareHelpToggle').hidden=value==='android';
    installAudio.pause();
